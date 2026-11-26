@@ -1,24 +1,29 @@
 import { useState } from 'react'
+import { MODEL_OPTIONS } from '../settings/storage'
 
 export function Settings({
   apiKey,
-  onSave,
+  onSaveApiKey,
+  model,
+  onSaveModel,
 }: {
   apiKey: string
-  onSave: (key: string) => void
+  onSaveApiKey: (key: string) => void
+  model: string
+  onSaveModel: (model: string) => void
 }) {
   const [value, setValue] = useState(apiKey)
   const [visible, setVisible] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
 
   function handleSave() {
-    onSave(value.trim())
+    onSaveApiKey(value.trim())
     setJustSaved(true)
   }
 
   function handleClear() {
     setValue('')
-    onSave('')
+    onSaveApiKey('')
     setJustSaved(true)
   }
 
@@ -72,6 +77,22 @@ export function Settings({
       <p className="mt-4 text-sm text-ink-soft">
         {apiKey ? 'An API key is set.' : 'No API key is set yet.'}
       </p>
+
+      <div className="mt-8">
+        <h3 className="font-serif text-lg font-semibold text-ink">Model</h3>
+        <p className="mt-2 text-ink-soft">Which Claude model the tutor and exercise help use.</p>
+        <select
+          value={model}
+          onChange={(e) => onSaveModel(e.target.value)}
+          className="mt-3 rounded-md border border-border px-3 py-2"
+        >
+          {MODEL_OPTIONS.map((option) => (
+            <option key={option.id} value={option.id}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </div>
     </div>
   )
 }

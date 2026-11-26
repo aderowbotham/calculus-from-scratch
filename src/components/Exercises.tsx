@@ -64,10 +64,12 @@ function WorkedSolution({ steps }: { steps: string[] }) {
 function ExerciseCard({
   exercise,
   apiKey,
+  model,
   comfortableBlockTitles,
 }: {
   exercise: Exercise
   apiKey: string
+  model: string
   comfortableBlockTitles: string[]
 }) {
   const [answerLatex, setAnswerLatex] = useState('')
@@ -98,7 +100,7 @@ function ExerciseCard({
       return
     }
     setWhereWrong({ status: 'loading' })
-    askWhereWrong(apiKey, {
+    askWhereWrong(apiKey, model, {
       prompt: exercise.prompt,
       correctAnswer: exercise.answer,
       learnerAnswer: answerLatex,
@@ -185,10 +187,12 @@ function ExerciseCard({
 export function Exercises({
   exercises,
   apiKey,
+  model,
   comfortableBlockTitles,
 }: {
   exercises: Exercise[]
   apiKey: string
+  model: string
   comfortableBlockTitles: string[]
 }) {
   if (exercises.length === 0) return null
@@ -201,6 +205,7 @@ export function Exercises({
             key={exercise.id}
             exercise={exercise}
             apiKey={apiKey}
+            model={model}
             comfortableBlockTitles={comfortableBlockTitles}
           />
         ))}

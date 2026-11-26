@@ -57,6 +57,7 @@ export function StepViewer({
   onTakeMeBack,
   onIndexChange,
   apiKey,
+  model,
   comfortableBlockTitles,
 }: {
   block: Block
@@ -65,6 +66,7 @@ export function StepViewer({
   onTakeMeBack?: (blockId: string) => void
   onIndexChange?: (index: number) => void
   apiKey: string
+  model: string
   comfortableBlockTitles: string[]
 }) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
@@ -103,7 +105,7 @@ export function StepViewer({
       return
     }
     setWhy({ status: 'loading' })
-    askWhy(apiKey, {
+    askWhy(apiKey, model, {
       blockTitle: block.title,
       currentStep: current,
       previousSteps: steps.slice(0, currentIndex),
@@ -194,6 +196,7 @@ export function StepViewer({
         <Exercises
           exercises={block.exercises}
           apiKey={apiKey}
+          model={model}
           comfortableBlockTitles={comfortableBlockTitles}
         />
       )}

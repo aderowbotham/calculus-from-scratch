@@ -8,6 +8,7 @@ import { blocksById } from './content/blocks'
 import { resolveBlockTitle } from './lib/text'
 import { useProgress } from './progress/useProgress'
 import { useApiKey } from './settings/useApiKey'
+import { useModel } from './settings/useModel'
 
 type View = { type: 'home' } | { type: 'settings' } | { type: 'block'; blockId: string; initialIndex: number }
 
@@ -19,6 +20,7 @@ interface Bookmark {
 function App() {
   const { progress, stateOf, setBlockState } = useProgress()
   const { apiKey, setApiKey } = useApiKey()
+  const { model, setModel } = useModel()
   const [view, setView] = useState<View>({ type: 'home' })
   const [bookmark, setBookmark] = useState<Bookmark | null>(null)
   const [liveStepIndex, setLiveStepIndex] = useState(0)
@@ -65,7 +67,9 @@ function App() {
       <Layout>
         {view.type === 'home' && <BlockList stateOf={stateOf} onOpen={openBlock} />}
 
-        {view.type === 'settings' && <Settings apiKey={apiKey} onSave={setApiKey} />}
+        {view.type === 'settings' && (
+          <Settings apiKey={apiKey} onSaveApiKey={setApiKey} model={model} onSaveModel={setModel} />
+        )}
 
         {view.type === 'block' && currentBlock && (
           <div>
@@ -79,6 +83,7 @@ function App() {
                 onTakeMeBack={handleTakeMeBack}
                 onIndexChange={setLiveStepIndex}
                 apiKey={apiKey}
+                model={model}
                 comfortableBlockTitles={comfortableBlockTitles}
               />
             </div>

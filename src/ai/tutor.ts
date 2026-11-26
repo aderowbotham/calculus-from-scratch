@@ -1,8 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import type { Step } from '../types'
 
-const MODEL = 'claude-opus-4-8'
-
 const SYSTEM_PROMPT = `You are a patient maths tutor inside a learning app called Calculus From Scratch.
 
 Rules:
@@ -29,11 +27,11 @@ function describeApiError(err: unknown): string {
   return 'Something went wrong talking to the AI tutor.'
 }
 
-async function askTutor(apiKey: string, userMessage: string): Promise<string> {
+async function askTutor(apiKey: string, model: string, userMessage: string): Promise<string> {
   const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true })
   try {
     const response = await client.messages.create({
-      model: MODEL,
+      model,
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: userMessage }],
@@ -52,7 +50,7 @@ export interface WhyContext {
   comfortableBlockTitles: string[]
 }
 
-export function askWhy(apiKey: string, context: WhyContext): Promise<string> {
+export function askWhy(apiKey: string, model: string, context: WhyContext): Promise<string> {
   const previousStepsText = context.previousSteps
     .map((step, i) => `Step ${i + 1}: ${step.title}\n${step.body}`)
     .join('\n\n')
@@ -69,7 +67,7 @@ Blocks the learner is comfortable with: ${context.comfortableBlockTitles.join(',
 
 Explain the current step.`
 
-  return askTutor(apiKey, userMessage)
+  return askTutor(apiKey, model, userMessage)
 }
 
 export interface WhereWrongContext {
@@ -79,7 +77,11 @@ export interface WhereWrongContext {
   comfortableBlockTitles: string[]
 }
 
-export function askWhereWrong(apiKey: string, context: WhereWrongContext): Promise<string> {
+export function askWhereWrong(
+  apiKey: string,
+  model: string,
+  context: WhereWrongContext,
+): Promise<string> {
   const userMessage = `Exercise: ${context.prompt}
 
 The correct answer is: ${context.correctAnswer}
@@ -89,5 +91,5 @@ Blocks the learner is comfortable with: ${context.comfortableBlockTitles.join(',
 
 The learner's answer is wrong. Help them find where their working went wrong.`
 
-  return askTutor(apiKey, userMessage)
+  return askTutor(apiKey, model, userMessage)
 }
