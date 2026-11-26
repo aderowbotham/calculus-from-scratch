@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { BlockList } from './components/BlockList'
 import { Header } from './components/Header'
 import { Layout } from './components/Layout'
+import { Settings } from './components/Settings'
 import { StepViewer } from './components/StepViewer'
 import { blocksById } from './content/blocks'
 import { resolveBlockTitle } from './lib/text'
 import { useProgress } from './progress/useProgress'
+import { useApiKey } from './settings/useApiKey'
 
 type View = { type: 'home' } | { type: 'settings' } | { type: 'block'; blockId: string; initialIndex: number }
 
@@ -15,10 +17,19 @@ interface Bookmark {
 }
 
 function App() {
-  const { stateOf, setBlockState } = useProgress()
+  const { progress, stateOf, setBlockState } = useProgress()
+  const { apiKey, setApiKey } = useApiKey()
   const [view, setView] = useState<View>({ type: 'home' })
   const [bookmark, setBookmark] = useState<Bookmark | null>(null)
   const [liveStepIndex, setLiveStepIndex] = useState(0)
+
+  const comfortableBlockTitles = useMemo(
+    () =>
+      Object.entries(progress.blockStates)
+        .filter(([, state]) => state === 'comfortable')
+        .map(([id]) => resolveBlockTitle(id)),
+    [progress],
+  )
 
   function openBlock(blockId: string) {
     setView({ type: 'block', blockId, initialIndex: 0 })
@@ -54,12 +65,7 @@ function App() {
       <Layout>
         {view.type === 'home' && <BlockList stateOf={stateOf} onOpen={openBlock} />}
 
-        {view.type === 'settings' && (
-          <div>
-            <h2 className="font-serif text-2xl font-semibold text-ink">Settings</h2>
-            <p className="mt-2 text-ink-soft">Adding a Claude API key here is coming in a later stage.</p>
-          </div>
-        )}
+        {view.type === 'settings' && <Settings apiKey={apiKey} onSave={setApiKey} />}
 
         {view.type === 'block' && currentBlock && (
           <div>
@@ -72,6 +78,8 @@ function App() {
                 stateOf={stateOf}
                 onTakeMeBack={handleTakeMeBack}
                 onIndexChange={setLiveStepIndex}
+                apiKey={apiKey}
+                comfortableBlockTitles={comfortableBlockTitles}
               />
             </div>
           </div>

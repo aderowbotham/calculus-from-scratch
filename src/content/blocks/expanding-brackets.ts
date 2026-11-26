@@ -61,8 +61,38 @@ export const expandingBrackets: Block = {
     },
   ],
   exercises: [
-    { id: 'eb-ex1', prompt: 'Expand $3(x + 4)$.', answer: '3x + 12' },
-    { id: 'eb-ex2', prompt: 'Expand $(x + 1)(x + 5)$.', answer: 'x^2 + 6x + 5' },
-    { id: 'eb-ex3', prompt: 'Expand $(a + h)^2$.', answer: 'a^2 + 2ah + h^2' },
+    {
+      id: 'eb-ex1',
+      prompt: 'Expand $3(x + 4)$.',
+      answer: '3x + 12',
+      workedSolution: [
+        'Multiply 3 by each term inside the bracket.',
+        '$$3(x + 4) = 3 \\times x + 3 \\times 4$$',
+        '$$3(x + 4) = 3x + 12$$',
+      ],
+    },
+    {
+      id: 'eb-ex2',
+      prompt: 'Expand $(x + 1)(x + 5)$.',
+      answer: 'x^2 + 6x + 5',
+      workedSolution: [
+        'Multiply every term in the first bracket by every term in the second.',
+        '$$(x + 1)(x + 5) = x \\times x + x \\times 5 + 1 \\times x + 1 \\times 5$$',
+        'Combine the two $x$ terms ($5x$ and $x$):',
+        '$$(x + 1)(x + 5) = x^2 + 6x + 5$$',
+      ],
+    },
+    {
+      id: 'eb-ex3',
+      prompt: 'Expand $(a + h)^2$.',
+      answer: 'a^2 + 2ah + h^2',
+      workedSolution: [
+        'A square means multiplying something by itself.',
+        '$$(a + h)^2 = (a + h)(a + h)$$',
+        '$$(a + h)(a + h) = a^2 + ah + ah + h^2$$',
+        'Combine the two $ah$ terms:',
+        '$$(a + h)^2 = a^2 + 2ah + h^2$$',
+      ],
+    },
   ],
 }

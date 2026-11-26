@@ -12,8 +12,10 @@ export interface Step {
 export interface Exercise {
   id: string
   prompt: string
-  /** The expected answer, as a maths expression (for the Compute Engine check added later). */
+  /** The expected answer, as a maths expression checked for equivalence via the Compute Engine. */
   answer: string
+  /** Worked solution steps, shown one at a time when the learner asks to see them. */
+  workedSolution: string[]
 }
 
 export interface Block {

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { askWhy } from '../ai/tutor'
 import type { Block, LearnerState, Step } from '../types'
 import { BlockChip } from './BlockChip'
-import { ExercisesPreview } from './ExercisesPreview'
+import { Exercises } from './Exercises'
 import { MathText } from './MathText'
 
 function StepContent({
@@ -43,22 +44,32 @@ function ProgressStrip({ total, currentIndex }: { total: number; currentIndex: n
   )
 }
 
+type WhyState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'error'; error: string }
+  | { status: 'done'; text: string }
+
 export function StepViewer({
   block,
   initialIndex = 0,
   stateOf,
   onTakeMeBack,
   onIndexChange,
+  apiKey,
+  comfortableBlockTitles,
 }: {
   block: Block
   initialIndex?: number
   stateOf: (blockId: string) => LearnerState
   onTakeMeBack?: (blockId: string) => void
   onIndexChange?: (index: number) => void
+  apiKey: string
+  comfortableBlockTitles: string[]
 }) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
-  const [showWhy, setShowWhy] = useState(false)
+  const [why, setWhy] = useState<WhyState>({ status: 'idle' })
 
   useEffect(() => {
     onIndexChange?.(currentIndex)
@@ -83,7 +94,29 @@ export function StepViewer({
 
   function goNext() {
     setCurrentIndex((i) => i + 1)
-    setShowWhy(false)
+    setWhy({ status: 'idle' })
+  }
+
+  function handleWhy() {
+    if (why.status === 'done' || why.status === 'error') {
+      setWhy({ status: 'idle' })
+      return
+    }
+    if (!apiKey) {
+      setWhy({ status: 'error', error: 'no-key' })
+      return
+    }
+    setWhy({ status: 'loading' })
+    askWhy(apiKey, {
+      blockTitle: block.title,
+      currentStep: current,
+      previousSteps: steps.slice(0, currentIndex),
+      comfortableBlockTitles,
+    })
+      .then((text) => setWhy({ status: 'done', text }))
+      .catch((err) =>
+        setWhy({ status: 'error', error: err instanceof Error ? err.message : 'Something went wrong.' }),
+      )
   }
 
   return (
@@ -130,7 +163,7 @@ export function StepViewer({
         <div className="mt-6 flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={() => setShowWhy((v) => !v)}
+            onClick={handleWhy}
             className="rounded-md border border-ink px-4 py-2 font-medium text-ink"
           >
             Why?
@@ -148,14 +181,28 @@ export function StepViewer({
           )}
         </div>
 
-        {showWhy && (
+        {why.status === 'loading' && <p className="mt-4 text-sm text-ink-soft">Asking the tutor...</p>}
+        {why.status === 'error' && (
           <p className="mt-4 text-sm text-ink-soft">
-            The AI tutor is not connected yet. Add an API key in Settings to use this.
+            {why.error === 'no-key'
+              ? 'The AI tutor is not connected yet. Add an API key in Settings to use this.'
+              : why.error}
           </p>
+        )}
+        {why.status === 'done' && (
+          <div className="mt-4 border-t border-border pt-4">
+            <MathText text={why.text} />
+          </div>
         )}
       </div>
 
-      {!hasMore && <ExercisesPreview exercises={block.exercises} />}
+      {!hasMore && (
+        <Exercises
+          exercises={block.exercises}
+          apiKey={apiKey}
+          comfortableBlockTitles={comfortableBlockTitles}
+        />
+      )}
     </div>
   )
 }

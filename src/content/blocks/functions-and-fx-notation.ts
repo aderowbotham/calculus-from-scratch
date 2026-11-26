@@ -49,12 +49,28 @@ export const functionsAndFxNotation: Block = {
     },
   ],
   exercises: [
-    { id: 'fx-ex1', prompt: 'If $f(x) = 3x + 1$, what is $f(4)$?', answer: '13' },
-    { id: 'fx-ex2', prompt: 'If $f(x) = x^2$, what is $f(5)$?', answer: '25' },
+    {
+      id: 'fx-ex1',
+      prompt: 'If $f(x) = 3x + 1$, what is $f(4)$?',
+      answer: '13',
+      workedSolution: ['Put 4 in place of $x$:', '$$f(4) = 3 \\times 4 + 1$$', '$$f(4) = 12 + 1 = 13$$'],
+    },
+    {
+      id: 'fx-ex2',
+      prompt: 'If $f(x) = x^2$, what is $f(5)$?',
+      answer: '25',
+      workedSolution: ['Put 5 in place of $x$:', '$$f(5) = 5^2$$', '$$f(5) = 25$$'],
+    },
     {
       id: 'fx-ex3',
       prompt: 'If $f(x) = x^2$, what is $f(a + h)$ in expanded form?',
       answer: 'a^2 + 2ah + h^2',
+      workedSolution: [
+        'Put $(a + h)$ in place of every $x$:',
+        '$$f(a + h) = (a + h)^2$$',
+        'Expand using the bracket-squaring pattern:',
+        '$$(a + h)^2 = a^2 + 2ah + h^2$$',
+      ],
     },
   ],
 }
