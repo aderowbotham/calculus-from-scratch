@@ -5,6 +5,7 @@ export interface ModelOption {
   id: string
   displayName: string
   line: string | null
+  lifecycle: 'active' | 'deprecated' | 'retired'
 }
 
 /** Active and deprecated models, newest first, per the Anthropic Models API. */
@@ -13,7 +14,12 @@ export async function listModels(apiKey: string): Promise<ModelOption[]> {
   try {
     const options: ModelOption[] = []
     for await (const model of client.models.list()) {
-      options.push({ id: model.id, displayName: model.display_name, line: model.line })
+      options.push({
+        id: model.id,
+        displayName: model.display_name,
+        line: model.line,
+        lifecycle: model.lifecycle,
+      })
     }
     return options
   } catch (err) {

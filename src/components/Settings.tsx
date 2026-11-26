@@ -100,6 +100,7 @@ export function Settings({
               {availableModels.models.map((option) => (
                 <option key={option.id} value={option.id}>
                   {option.displayName}
+                  {option.lifecycle === 'deprecated' ? ' (deprecated)' : ''}
                 </option>
               ))}
             </select>

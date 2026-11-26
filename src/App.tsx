@@ -13,6 +13,7 @@ import { useProgress } from './progress/useProgress'
 import { useApiKey } from './settings/useApiKey'
 import { useAvailableModels } from './settings/useAvailableModels'
 import { useModel } from './settings/useModel'
+import { DEFAULT_MODEL } from './settings/storage'
 
 type View = { type: 'home' } | { type: 'settings' } | { type: 'block'; blockId: string; initialIndex: number }
 
@@ -41,11 +42,30 @@ function App() {
 
   useEffect(() => {
     if (availableModels.models.length === 0) return
+
+    const activeModels = availableModels.models.filter((m) => m.lifecycle === 'active')
+    const pickFallback = () =>
+      newestSonnet(activeModels) ??
+      activeModels[0] ??
+      newestSonnet(availableModels.models) ??
+      availableModels.models[0]
+
+    if (model === null) {
+      // First time a live list has loaded and nothing has been explicitly chosen yet.
+      const pick = pickFallback()
+      if (pick) setModel(pick.id)
+      return
+    }
+
     if (availableModels.models.some((m) => m.id === model)) return
-    const fallback = newestSonnet(availableModels.models) ?? availableModels.models[0]
+
+    const fallback = pickFallback()
+    if (!fallback) return
     setModel(fallback.id)
     setModelNotice(`Your selected model is no longer available. Switched to ${fallback.displayName}.`)
   }, [availableModels.models, model, setModel])
+
+  const effectiveModel = model ?? DEFAULT_MODEL
 
   function handleModelChange(nextModel: string) {
     setModel(nextModel)
@@ -92,7 +112,7 @@ function App() {
           <Settings
             apiKey={apiKey}
             onSaveApiKey={setApiKey}
-            model={model}
+            model={effectiveModel}
             onSaveModel={handleModelChange}
             availableModels={availableModels}
             modelNotice={modelNotice}
@@ -119,7 +139,7 @@ function App() {
                 onTakeMeBack={handleTakeMeBack}
                 onIndexChange={setLiveStepIndex}
                 apiKey={apiKey}
-                model={model}
+                model={effectiveModel}
                 comfortableBlockTitles={comfortableBlockTitles}
               />
             </div>

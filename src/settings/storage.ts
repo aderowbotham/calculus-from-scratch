@@ -4,7 +4,8 @@ const API_KEY_STORAGE_KEY = 'calculus-from-scratch:anthropic-api-key'
 const MODEL_STORAGE_KEY = 'calculus-from-scratch:anthropic-model'
 const MODEL_CACHE_STORAGE_KEY = 'calculus-from-scratch:model-cache'
 
-export const DEFAULT_MODEL = 'claude-sonnet-5'
+/** Only used before any model has ever been chosen and before any live fetch has succeeded. */
+export const DEFAULT_MODEL = 'claude-sonnet-5-5'
 
 export function loadApiKey(): string {
   return localStorage.getItem(API_KEY_STORAGE_KEY) ?? ''
@@ -18,8 +19,9 @@ export function saveApiKey(key: string): void {
   }
 }
 
-export function loadModel(): string {
-  return localStorage.getItem(MODEL_STORAGE_KEY) ?? DEFAULT_MODEL
+/** Null means no model has ever been explicitly chosen or auto-picked yet. */
+export function loadModel(): string | null {
+  return localStorage.getItem(MODEL_STORAGE_KEY)
 }
 
 export function saveModel(model: string): void {
