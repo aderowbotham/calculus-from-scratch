@@ -30,13 +30,13 @@ function StepContent({
 
 function ProgressStrip({ total, currentIndex }: { total: number; currentIndex: number }) {
   return (
-    <div className="mt-3 flex gap-1" role="presentation">
+    <div className="flex flex-1 gap-1" role="presentation">
       {Array.from({ length: total }, (_, i) => {
         if (i < currentIndex) {
           return <span key={i} className="h-1.5 flex-1 rounded-full bg-ink" />
         }
         if (i === currentIndex) {
-          return <span key={i} className="h-1.5 flex-1 rounded-full border-2 border-ink" />
+          return <span key={i} className="h-1.5 flex-1 rounded-full border-2 border-primary" />
         }
         return <span key={i} className="h-1.5 flex-1 rounded-full border border-border" />
       })}
@@ -119,44 +119,55 @@ export function StepViewer({
 
   return (
     <div>
+      <div className="flex items-center gap-3">
+        <ProgressStrip total={steps.length} currentIndex={currentIndex} />
+        <span className="shrink-0 text-sm text-ink-soft">
+          Step {currentIndex + 1} of {steps.length}
+        </span>
+      </div>
+
       {currentIndex > 0 && (
-        <ol className="mb-6 flex flex-col gap-1">
-          {steps.slice(0, currentIndex).map((step, i) => {
-            const open = expanded.has(step.id)
-            return (
-              <li key={step.id} className="border-l-2 border-border pl-3">
-                <button
-                  type="button"
-                  onClick={() => toggleExpand(step.id)}
-                  aria-expanded={open}
-                  className="flex w-full items-start gap-2 py-1 text-left text-sm text-ink-soft"
-                >
-                  <span aria-hidden="true" className="mt-0.5">
-                    {open ? '▾' : '▸'}
-                  </span>
-                  <span>
-                    <span className="font-medium text-ink">Step {i + 1}:</span> {step.title}
-                  </span>
-                </button>
-                {open && (
-                  <div className="mt-1 pl-5">
-                    <StepContent step={step} stateOf={stateOf} onTakeMeBack={onTakeMeBack} />
-                  </div>
-                )}
-              </li>
-            )
-          })}
-        </ol>
+        <>
+          <p className="mt-6 text-xs font-semibold tracking-wide text-ink-soft uppercase">So far</p>
+          <ol className="mt-3 mb-6 flex flex-col gap-2">
+            {steps.slice(0, currentIndex).map((step, i) => {
+              const open = expanded.has(step.id)
+              return (
+                <li key={step.id} className="rounded-lg border border-border bg-white px-4 py-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(step.id)}
+                    aria-expanded={open}
+                    className="flex w-full items-start gap-2 text-left text-sm text-ink-soft"
+                  >
+                    <span aria-hidden="true" className="mt-0.5">
+                      {open ? '▾' : '▸'}
+                    </span>
+                    <span>
+                      <span className="font-medium text-ink">Step {i + 1}:</span> {step.title}
+                    </span>
+                  </button>
+                  {open && (
+                    <div className="mt-2 pl-5">
+                      <StepContent step={step} stateOf={stateOf} onTakeMeBack={onTakeMeBack} />
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+        </>
       )}
 
-      <p className="text-sm text-ink-soft">
-        Step {currentIndex + 1} of {steps.length}
-      </p>
-      <h3 className="mt-1 font-serif text-xl font-semibold text-ink">{current.title}</h3>
-      <ProgressStrip total={steps.length} currentIndex={currentIndex} />
+      <div className="mt-6 rounded-lg border border-border bg-white p-5">
+        <p className="text-xs font-semibold tracking-wide text-primary uppercase">
+          Step {currentIndex + 1}
+        </p>
+        <h3 className="mt-1 font-serif text-xl font-semibold text-ink">{current.title}</h3>
 
-      <div className="mt-4 rounded-lg border border-border bg-white p-5">
-        <StepContent step={current} stateOf={stateOf} onTakeMeBack={onTakeMeBack} />
+        <div className="mt-4">
+          <StepContent step={current} stateOf={stateOf} onTakeMeBack={onTakeMeBack} />
+        </div>
 
         <div className="mt-6 flex items-center justify-between gap-4">
           {apiKey ? (

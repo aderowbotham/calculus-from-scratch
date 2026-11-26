@@ -4,8 +4,10 @@ import { BlockList } from './components/BlockList'
 import { Header } from './components/Header'
 import { Layout } from './components/Layout'
 import { Settings } from './components/Settings'
+import { STATE_LABELS } from './components/StateBadge'
 import { StepViewer } from './components/StepViewer'
 import { blocksById } from './content/blocks'
+import { BLOCK_MAP } from './content/blockMap'
 import { resolveBlockTitle } from './lib/text'
 import { useProgress } from './progress/useProgress'
 import { useApiKey } from './settings/useApiKey'
@@ -68,6 +70,8 @@ function App() {
   }
 
   const currentBlock = view.type === 'block' ? blocksById[view.blockId] : undefined
+  const currentBlockIndex = currentBlock ? BLOCK_MAP.findIndex((b) => b.id === currentBlock.id) : -1
+  const currentBlockState = currentBlock ? stateOf(currentBlock.id) : 'not-started'
 
   return (
     <div>
@@ -97,7 +101,15 @@ function App() {
 
         {view.type === 'block' && currentBlock && (
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-ink">{currentBlock.title}</h2>
+            <p className="flex items-center gap-1.5 text-sm text-ink-soft">
+              <span aria-hidden="true">{STATE_LABELS[currentBlockState].icon}</span>
+              {currentBlockIndex >= 0
+                ? `Block ${currentBlockIndex + 1} of ${BLOCK_MAP.length}`
+                : currentBlock.title}
+              {' · '}
+              {STATE_LABELS[currentBlockState].text}
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-semibold text-ink">{currentBlock.title}</h2>
             <div className="mt-6">
               <StepViewer
                 key={view.blockId}
