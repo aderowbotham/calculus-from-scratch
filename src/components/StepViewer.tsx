@@ -1,46 +1,71 @@
-import { useState } from 'react'
-import { blocksById } from '../content/blocks'
-import { titleFromId } from '../lib/text'
+import { useEffect, useState } from 'react'
 import type { Block, LearnerState, Step } from '../types'
+import { BlockChip } from './BlockChip'
 import { ExercisesPreview } from './ExercisesPreview'
 import { MathText } from './MathText'
 
-function usedBlockTitles(step: Step): string {
-  if (step.uses.length === 0) return ''
-  return step.uses.map((id) => blocksById[id]?.title ?? titleFromId(id)).join(', ')
-}
-
-function truncate(text: string, max = 70): string {
-  return text.length > max ? `${text.slice(0, max).trimEnd()}...` : text
-}
-
-function isStepComfortable(step: Step, stateOf: (blockId: string) => LearnerState): boolean {
-  if (step.uses.length === 0) return false
-  return step.uses.every((id) => stateOf(id) === 'comfortable')
-}
-
-function StepBody({ step }: { step: Step }) {
+function StepContent({
+  step,
+  stateOf,
+  onTakeMeBack,
+}: {
+  step: Step
+  stateOf: (blockId: string) => LearnerState
+  onTakeMeBack?: (blockId: string) => void
+}) {
   return (
     <div>
       <p>
         <MathText text={step.body} />
       </p>
       {step.uses.length > 0 && (
-        <p className="mt-2 text-sm text-ink-soft">Uses: {usedBlockTitles(step)}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {step.uses.map((id) => (
+            <BlockChip key={id} blockId={id} stateOf={stateOf} onTakeMeBack={onTakeMeBack} />
+          ))}
+        </div>
       )}
+    </div>
+  )
+}
+
+function ProgressStrip({ total, currentIndex }: { total: number; currentIndex: number }) {
+  return (
+    <div className="mt-3 flex gap-1" role="presentation">
+      {Array.from({ length: total }, (_, i) => {
+        if (i < currentIndex) {
+          return <span key={i} className="h-1.5 flex-1 rounded-full bg-ink" />
+        }
+        if (i === currentIndex) {
+          return <span key={i} className="h-1.5 flex-1 rounded-full border-2 border-ink" />
+        }
+        return <span key={i} className="h-1.5 flex-1 rounded-full border border-border" />
+      })}
     </div>
   )
 }
 
 export function StepViewer({
   block,
+  initialIndex = 0,
   stateOf,
+  onTakeMeBack,
+  onIndexChange,
 }: {
   block: Block
+  initialIndex?: number
   stateOf: (blockId: string) => LearnerState
+  onTakeMeBack?: (blockId: string) => void
+  onIndexChange?: (index: number) => void
 }) {
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const [currentIndex, setCurrentIndex] = useState(initialIndex)
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
+  const [showWhy, setShowWhy] = useState(false)
+
+  useEffect(() => {
+    onIndexChange?.(currentIndex)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex])
 
   const steps = block.steps
   const current = steps[currentIndex]
@@ -58,35 +83,35 @@ export function StepViewer({
     })
   }
 
+  function goNext() {
+    setCurrentIndex((i) => i + 1)
+    setShowWhy(false)
+  }
+
   return (
     <div>
       {currentIndex > 0 && (
-        <ol className="mb-6 flex flex-col gap-2">
-          {steps.slice(0, currentIndex).map((step) => {
-            const comfortable = isStepComfortable(step, stateOf)
-            const compact = comfortable && !expanded.has(step.id)
+        <ol className="mb-6 flex flex-col gap-1">
+          {steps.slice(0, currentIndex).map((step, i) => {
+            const open = expanded.has(step.id)
             return (
               <li key={step.id} className="border-l-2 border-border pl-3">
-                {compact ? (
-                  <button
-                    type="button"
-                    onClick={() => toggleExpand(step.id)}
-                    className="text-left text-sm text-ink-soft"
-                  >
-                    {truncate(step.body)} <span className="text-primary underline">Expand</span>
-                  </button>
-                ) : (
-                  <div>
-                    <StepBody step={step} />
-                    {comfortable && (
-                      <button
-                        type="button"
-                        onClick={() => toggleExpand(step.id)}
-                        className="mt-1 text-sm text-primary underline"
-                      >
-                        Collapse
-                      </button>
-                    )}
+                <button
+                  type="button"
+                  onClick={() => toggleExpand(step.id)}
+                  aria-expanded={open}
+                  className="flex w-full items-start gap-2 py-1 text-left text-sm text-ink-soft"
+                >
+                  <span aria-hidden="true" className="mt-0.5">
+                    {open ? '▾' : '▸'}
+                  </span>
+                  <span>
+                    <span className="font-medium text-ink">Step {i + 1}:</span> {step.title}
+                  </span>
+                </button>
+                {open && (
+                  <div className="mt-1 pl-5">
+                    <StepContent step={step} stateOf={stateOf} onTakeMeBack={onTakeMeBack} />
                   </div>
                 )}
               </li>
@@ -95,21 +120,40 @@ export function StepViewer({
         </ol>
       )}
 
-      <div className="rounded-lg border border-border p-4">
-        <StepBody step={current} />
-      </div>
+      <p className="text-sm text-ink-soft">
+        Step {currentIndex + 1} of {steps.length}
+      </p>
+      <h3 className="mt-1 font-serif text-xl font-semibold text-ink">{current.title}</h3>
+      <ProgressStrip total={steps.length} currentIndex={currentIndex} />
 
-      <div className="mt-4 flex justify-end">
-        {hasMore ? (
+      <div className="mt-4 rounded-lg border border-border bg-white p-5">
+        <StepContent step={current} stateOf={stateOf} onTakeMeBack={onTakeMeBack} />
+
+        <div className="mt-6 flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={() => setCurrentIndex((i) => i + 1)}
-            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-ink"
+            onClick={() => setShowWhy((v) => !v)}
+            className="rounded-md border border-ink px-4 py-2 font-medium text-ink"
           >
-            Next
+            Why?
           </button>
-        ) : (
-          <p className="text-sm text-ink-soft">That is the end of the lesson steps.</p>
+          {hasMore ? (
+            <button
+              type="button"
+              onClick={goNext}
+              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-ink"
+            >
+              Next step
+            </button>
+          ) : (
+            <p className="text-sm text-ink-soft">That is the end of the lesson steps.</p>
+          )}
+        </div>
+
+        {showWhy && (
+          <p className="mt-4 text-sm text-ink-soft">
+            The AI tutor is not connected yet. Add an API key in Settings to use this.
+          </p>
         )}
       </div>
 

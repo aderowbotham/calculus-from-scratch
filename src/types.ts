@@ -2,6 +2,7 @@ export type LearnerState = 'not-started' | 'learning' | 'comfortable'
 
 export interface Step {
   id: string
+  title: string
   /** Block ids this step relies on. */
   uses: string[]
   /** Body text. Inline maths is wrapped in $...$, block maths in $$...$$. */

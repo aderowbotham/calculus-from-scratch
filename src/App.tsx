@@ -1,38 +1,83 @@
 import { useState } from 'react'
 import { BlockList } from './components/BlockList'
+import { Header } from './components/Header'
 import { Layout } from './components/Layout'
 import { StepViewer } from './components/StepViewer'
 import { blocksById } from './content/blocks'
+import { titleFromId } from './lib/text'
 import { useProgress } from './progress/useProgress'
 
+type View = { type: 'home' } | { type: 'settings' } | { type: 'block'; blockId: string; initialIndex: number }
+
+interface Bookmark {
+  blockId: string
+  stepIndex: number
+}
+
 function App() {
-  const { stateOf } = useProgress()
-  const [openBlockId, setOpenBlockId] = useState<string | null>(null)
-  const openBlock = openBlockId ? blocksById[openBlockId] : undefined
+  const { stateOf, setBlockState } = useProgress()
+  const [view, setView] = useState<View>({ type: 'home' })
+  const [bookmark, setBookmark] = useState<Bookmark | null>(null)
+  const [liveStepIndex, setLiveStepIndex] = useState(0)
+
+  function openBlock(blockId: string) {
+    setView({ type: 'block', blockId, initialIndex: 0 })
+  }
+
+  function handleTakeMeBack(targetBlockId: string) {
+    if (view.type !== 'block') return
+    setBookmark({ blockId: view.blockId, stepIndex: liveStepIndex })
+    setBlockState(targetBlockId, 'learning')
+    setView({ type: 'block', blockId: targetBlockId, initialIndex: 0 })
+  }
+
+  function handleReturn() {
+    if (!bookmark) return
+    setView({ type: 'block', blockId: bookmark.blockId, initialIndex: bookmark.stepIndex })
+    setBookmark(null)
+  }
+
+  const currentBlock = view.type === 'block' ? blocksById[view.blockId] : undefined
 
   return (
-    <Layout>
-      <h1 className="font-serif text-3xl font-semibold text-ink">Calculus From Scratch</h1>
-      {openBlock ? (
-        <div className="mt-8">
-          <button
-            type="button"
-            onClick={() => setOpenBlockId(null)}
-            className="text-sm text-primary underline"
-          >
-            &larr; Back to blocks
+    <div>
+      <Header onHome={() => setView({ type: 'home' })} onSettings={() => setView({ type: 'settings' })} />
+
+      {bookmark && (
+        <div className="border-b border-border px-6 py-2 text-center text-sm">
+          <button type="button" onClick={handleReturn} className="text-primary underline">
+            Return to where you were in {blocksById[bookmark.blockId]?.title ?? titleFromId(bookmark.blockId)}
           </button>
-          <h2 className="mt-4 font-serif text-2xl font-semibold text-ink">{openBlock.title}</h2>
-          <div className="mt-6">
-            <StepViewer block={openBlock} stateOf={stateOf} />
-          </div>
-        </div>
-      ) : (
-        <div className="mt-8">
-          <BlockList stateOf={stateOf} onOpen={setOpenBlockId} />
         </div>
       )}
-    </Layout>
+
+      <Layout>
+        {view.type === 'home' && <BlockList stateOf={stateOf} onOpen={openBlock} />}
+
+        {view.type === 'settings' && (
+          <div>
+            <h2 className="font-serif text-2xl font-semibold text-ink">Settings</h2>
+            <p className="mt-2 text-ink-soft">Adding a Claude API key here is coming in a later stage.</p>
+          </div>
+        )}
+
+        {view.type === 'block' && currentBlock && (
+          <div>
+            <h2 className="font-serif text-2xl font-semibold text-ink">{currentBlock.title}</h2>
+            <div className="mt-6">
+              <StepViewer
+                key={view.blockId}
+                block={currentBlock}
+                initialIndex={view.initialIndex}
+                stateOf={stateOf}
+                onTakeMeBack={handleTakeMeBack}
+                onIndexChange={setLiveStepIndex}
+              />
+            </div>
+          </div>
+        )}
+      </Layout>
+    </div>
   )
 }
 
