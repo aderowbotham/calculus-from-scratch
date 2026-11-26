@@ -102,10 +102,6 @@ export function StepViewer({
       setWhy({ status: 'idle' })
       return
     }
-    if (!apiKey) {
-      setWhy({ status: 'error', error: 'no-key' })
-      return
-    }
     setWhy({ status: 'loading' })
     askWhy(apiKey, {
       blockTitle: block.title,
@@ -161,13 +157,17 @@ export function StepViewer({
         <StepContent step={current} stateOf={stateOf} onTakeMeBack={onTakeMeBack} />
 
         <div className="mt-6 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={handleWhy}
-            className="rounded-md border border-ink px-4 py-2 font-medium text-ink"
-          >
-            Why?
-          </button>
+          {apiKey ? (
+            <button
+              type="button"
+              onClick={handleWhy}
+              className="rounded-md border border-ink px-4 py-2 font-medium text-ink"
+            >
+              Why?
+            </button>
+          ) : (
+            <p className="text-sm text-ink-soft">Add API key to get further help</p>
+          )}
           {hasMore ? (
             <button
               type="button"
@@ -182,13 +182,7 @@ export function StepViewer({
         </div>
 
         {why.status === 'loading' && <p className="mt-4 text-sm text-ink-soft">Asking the tutor...</p>}
-        {why.status === 'error' && (
-          <p className="mt-4 text-sm text-ink-soft">
-            {why.error === 'no-key'
-              ? 'The AI tutor is not connected yet. Add an API key in Settings to use this.'
-              : why.error}
-          </p>
-        )}
+        {why.status === 'error' && <p className="mt-4 text-sm text-ink-soft">{why.error}</p>}
         {why.status === 'done' && (
           <div className="mt-4 border-t border-border pt-4">
             <MathText text={why.text} />
