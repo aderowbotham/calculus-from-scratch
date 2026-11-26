@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { newestSonnet } from './ai/models'
 import { BlockList } from './components/BlockList'
 import { Header } from './components/Header'
 import { Layout } from './components/Layout'
@@ -8,6 +9,7 @@ import { blocksById } from './content/blocks'
 import { resolveBlockTitle } from './lib/text'
 import { useProgress } from './progress/useProgress'
 import { useApiKey } from './settings/useApiKey'
+import { useAvailableModels } from './settings/useAvailableModels'
 import { useModel } from './settings/useModel'
 
 type View = { type: 'home' } | { type: 'settings' } | { type: 'block'; blockId: string; initialIndex: number }
@@ -21,6 +23,8 @@ function App() {
   const { progress, stateOf, setBlockState } = useProgress()
   const { apiKey, setApiKey } = useApiKey()
   const { model, setModel } = useModel()
+  const availableModels = useAvailableModels(apiKey)
+  const [modelNotice, setModelNotice] = useState<string | null>(null)
   const [view, setView] = useState<View>({ type: 'home' })
   const [bookmark, setBookmark] = useState<Bookmark | null>(null)
   const [liveStepIndex, setLiveStepIndex] = useState(0)
@@ -32,6 +36,19 @@ function App() {
         .map(([id]) => resolveBlockTitle(id)),
     [progress],
   )
+
+  useEffect(() => {
+    if (availableModels.models.length === 0) return
+    if (availableModels.models.some((m) => m.id === model)) return
+    const fallback = newestSonnet(availableModels.models) ?? availableModels.models[0]
+    setModel(fallback.id)
+    setModelNotice(`Your selected model is no longer available. Switched to ${fallback.displayName}.`)
+  }, [availableModels.models, model, setModel])
+
+  function handleModelChange(nextModel: string) {
+    setModel(nextModel)
+    setModelNotice(null)
+  }
 
   function openBlock(blockId: string) {
     setView({ type: 'block', blockId, initialIndex: 0 })
@@ -68,7 +85,14 @@ function App() {
         {view.type === 'home' && <BlockList stateOf={stateOf} onOpen={openBlock} />}
 
         {view.type === 'settings' && (
-          <Settings apiKey={apiKey} onSaveApiKey={setApiKey} model={model} onSaveModel={setModel} />
+          <Settings
+            apiKey={apiKey}
+            onSaveApiKey={setApiKey}
+            model={model}
+            onSaveModel={handleModelChange}
+            availableModels={availableModels}
+            modelNotice={modelNotice}
+          />
         )}
 
         {view.type === 'block' && currentBlock && (

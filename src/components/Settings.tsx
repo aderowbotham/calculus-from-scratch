@@ -1,16 +1,20 @@
 import { useState } from 'react'
-import { MODEL_OPTIONS } from '../settings/storage'
+import type { AvailableModelsState } from '../settings/useAvailableModels'
 
 export function Settings({
   apiKey,
   onSaveApiKey,
   model,
   onSaveModel,
+  availableModels,
+  modelNotice,
 }: {
   apiKey: string
   onSaveApiKey: (key: string) => void
   model: string
   onSaveModel: (model: string) => void
+  availableModels: AvailableModelsState
+  modelNotice: string | null
 }) {
   const [value, setValue] = useState(apiKey)
   const [visible, setVisible] = useState(false)
@@ -81,17 +85,44 @@ export function Settings({
       <div className="mt-8">
         <h3 className="font-serif text-lg font-semibold text-ink">Model</h3>
         <p className="mt-2 text-ink-soft">Which Claude model the tutor and exercise help use.</p>
-        <select
-          value={model}
-          onChange={(e) => onSaveModel(e.target.value)}
-          className="mt-3 rounded-md border border-border px-3 py-2"
-        >
-          {MODEL_OPTIONS.map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+
+        {modelNotice && (
+          <p className="mt-2 text-sm text-highlight underline decoration-2">{modelNotice}</p>
+        )}
+
+        {availableModels.models.length > 0 ? (
+          <>
+            <select
+              value={model}
+              onChange={(e) => onSaveModel(e.target.value)}
+              className="mt-3 rounded-md border border-border px-3 py-2"
+            >
+              {availableModels.models.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.displayName}
+                </option>
+              ))}
+            </select>
+            {availableModels.status === 'loading' && (
+              <p className="mt-2 text-sm text-ink-soft">Checking for updates to this list...</p>
+            )}
+            {availableModels.status === 'error' && (
+              <p className="mt-2 text-sm text-ink-soft">
+                Could not refresh the list of models. Showing the last known list.
+              </p>
+            )}
+          </>
+        ) : availableModels.status === 'loading' ? (
+          <p className="mt-3 text-sm text-ink-soft">Loading available models...</p>
+        ) : availableModels.status === 'error' ? (
+          <p className="mt-3 text-sm text-ink-soft">
+            Could not load the list of models. Using {model}.
+          </p>
+        ) : (
+          <p className="mt-3 text-sm text-ink-soft">
+            Add an API key above to choose a model. Using {model} by default.
+          </p>
+        )}
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
 import type { Step } from '../types'
+import { describeApiError } from './errors'
 
 const SYSTEM_PROMPT = `You are a patient maths tutor inside a learning app called Calculus From Scratch.
 
@@ -10,22 +11,6 @@ Rules:
 - Do not use em dashes. Use spaced en dashes instead, or rewrite the sentence.
 - Keep sentences short and in plain English.
 - When you write maths, wrap a short inline expression in single dollar signs, like $x + 1$. Put a key equation on its own line wrapped in double dollar signs, like $$x^2 = 4$$. Do not use any other markdown formatting.`
-
-function describeApiError(err: unknown): string {
-  if (err instanceof Anthropic.AuthenticationError) {
-    return 'That API key was rejected. Check it in Settings.'
-  }
-  if (err instanceof Anthropic.RateLimitError) {
-    return 'The Claude API is rate limiting this key. Try again in a moment.'
-  }
-  if (err instanceof Anthropic.APIError) {
-    return `Claude API error: ${err.message}`
-  }
-  if (err instanceof Error) {
-    return err.message
-  }
-  return 'Something went wrong talking to the AI tutor.'
-}
 
 async function askTutor(apiKey: string, model: string, userMessage: string): Promise<string> {
   const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true })
