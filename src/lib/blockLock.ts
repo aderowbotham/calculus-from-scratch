@@ -1,6 +1,5 @@
-import { blocksById } from '../content/blocks'
 import type { Block, LearnerState } from '../types'
-import { titleFromId } from './text'
+import { resolveBlockTitle } from './text'
 
 export interface MissingPrerequisite {
   id: string
@@ -13,7 +12,7 @@ export function missingPrerequisites(
 ): MissingPrerequisite[] {
   return block.prerequisites
     .filter((id) => stateOf(id) !== 'comfortable')
-    .map((id) => ({ id, title: blocksById[id]?.title ?? titleFromId(id) }))
+    .map((id) => ({ id, title: resolveBlockTitle(id) }))
 }
 
 export function isUnlocked(block: Block, stateOf: (blockId: string) => LearnerState): boolean {

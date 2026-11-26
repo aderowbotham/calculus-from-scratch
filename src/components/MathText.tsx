@@ -1,6 +1,7 @@
 import katex from 'katex'
 
-const MATH_PATTERN = /(\$\$[^$]+\$\$|\$[^$]+\$)/g
+const BLOCK_PATTERN = /(\$\$[^$]+\$\$)/g
+const INLINE_PATTERN = /(\$[^$]+\$)/g
 
 function renderMath(expr: string, displayMode: boolean): string {
   try {
@@ -10,26 +11,49 @@ function renderMath(expr: string, displayMode: boolean): string {
   }
 }
 
-/** Renders text containing inline ($...$) and block ($$...$$) maths via KaTeX. */
+function renderInlineSegments(text: string, keyPrefix: string) {
+  return text.split(INLINE_PATTERN).map((part, i) => {
+    if (part.startsWith('$') && part.endsWith('$') && part.length > 1) {
+      return (
+        <span
+          key={`${keyPrefix}-${i}`}
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: renderMath(part.slice(1, -1), false) }}
+        />
+      )
+    }
+    return <span key={`${keyPrefix}-${i}`}>{part}</span>
+  })
+}
+
+/**
+ * Renders step/exercise body text as paragraphs of prose with inline
+ * ($...$) maths, except key equations ($$...$$), which are rendered on
+ * their own centred display line. Do not wrap this in a <p> yourself -
+ * it produces its own paragraph and display-equation block elements.
+ */
 export function MathText({ text }: { text: string }) {
-  const parts = text.split(MATH_PATTERN)
+  const segments = text.split(BLOCK_PATTERN).filter((segment) => segment.trim().length > 0)
   return (
     <>
-      {parts.map((part, i) => {
-        if (part.startsWith('$$') && part.endsWith('$$')) {
+      {segments.map((segment, i) => {
+        if (segment.startsWith('$$') && segment.endsWith('$$')) {
           return (
-            // eslint-disable-next-line react/no-danger
-            <span key={i} dangerouslySetInnerHTML={{ __html: renderMath(part.slice(2, -2), true) }} />
+            <div
+              key={i}
+              className="my-3 overflow-x-auto"
+              // eslint-disable-next-line react/no-danger
+              dangerouslySetInnerHTML={{ __html: renderMath(segment.slice(2, -2), true) }}
+            />
           )
         }
-        if (part.startsWith('$') && part.endsWith('$')) {
-          return (
-            // eslint-disable-next-line react/no-danger
-            <span key={i} dangerouslySetInnerHTML={{ __html: renderMath(part.slice(1, -1), false) }} />
-          )
-        }
-        return <span key={i}>{part}</span>
+        return <p key={i}>{renderInlineSegments(segment, String(i))}</p>
       })}
     </>
   )
+}
+
+/** A single inline maths expression, for short label + maths lines like "Answer: $x$". */
+export function InlineMath({ text }: { text: string }) {
+  return <>{renderInlineSegments(text, 'inline')}</>
 }

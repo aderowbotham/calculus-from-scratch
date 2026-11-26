@@ -4,7 +4,7 @@ import { Header } from './components/Header'
 import { Layout } from './components/Layout'
 import { StepViewer } from './components/StepViewer'
 import { blocksById } from './content/blocks'
-import { titleFromId } from './lib/text'
+import { resolveBlockTitle } from './lib/text'
 import { useProgress } from './progress/useProgress'
 
 type View = { type: 'home' } | { type: 'settings' } | { type: 'block'; blockId: string; initialIndex: number }
@@ -46,7 +46,7 @@ function App() {
       {bookmark && (
         <div className="border-b border-border px-6 py-2 text-center text-sm">
           <button type="button" onClick={handleReturn} className="text-primary underline">
-            Return to where you were in {blocksById[bookmark.blockId]?.title ?? titleFromId(bookmark.blockId)}
+            Return to where you were in {resolveBlockTitle(bookmark.blockId)}
           </button>
         </div>
       )}

@@ -1,5 +1,5 @@
 import { blocksById } from '../content/blocks'
-import { titleFromId } from '../lib/text'
+import { resolveBlockTitle } from '../lib/text'
 import type { LearnerState } from '../types'
 import { STATE_LABELS } from './StateBadge'
 
@@ -13,7 +13,7 @@ export function BlockChip({
   onTakeMeBack?: (blockId: string) => void
 }) {
   const block = blocksById[blockId]
-  const title = block?.title ?? titleFromId(blockId)
+  const title = resolveBlockTitle(blockId)
   const state = stateOf(blockId)
   const { icon, text } = STATE_LABELS[state]
 

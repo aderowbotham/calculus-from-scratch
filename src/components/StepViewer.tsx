@@ -15,9 +15,7 @@ function StepContent({
 }) {
   return (
     <div>
-      <p>
-        <MathText text={step.body} />
-      </p>
+      <MathText text={step.body} />
       {step.uses.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {step.uses.map((id) => (

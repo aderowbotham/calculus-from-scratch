@@ -1,17 +1,15 @@
 import { useState } from 'react'
 import type { Exercise } from '../types'
-import { MathText } from './MathText'
+import { InlineMath, MathText } from './MathText'
 
 function ExerciseRow({ exercise }: { exercise: Exercise }) {
   const [revealed, setRevealed] = useState(false)
   return (
     <li className="rounded-lg border border-border p-4">
-      <p>
-        <MathText text={exercise.prompt} />
-      </p>
+      <MathText text={exercise.prompt} />
       {revealed ? (
         <p className="mt-2 text-sm text-ink-soft">
-          Answer: <MathText text={`$${exercise.answer}$`} />
+          Answer: <InlineMath text={`$${exercise.answer}$`} />
         </p>
       ) : (
         <button
