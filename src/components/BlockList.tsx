@@ -18,14 +18,25 @@ export function BlockList({
   stateOf: (blockId: string) => LearnerState
   onOpen: (blockId: string) => void
   lastPosition: LastPosition | null
-  onContinue: () => void
+  onContinue: (position: LastPosition) => void
 }) {
   const currentBlockId = resolveCurrentBlockId(lastPosition?.blockId ?? null, stateOf)
   const { isMilestoneOpen, isSubGroupOpen, toggleMilestone, toggleSubGroup } = usePanelFolds(currentBlockId)
 
+  // resolveCurrentBlockId only falls back away from lastPosition.blockId
+  // when that block is no longer unlocked (e.g. a prerequisite was
+  // unticked after it was visited), so this never offers a locked block.
+  const continuePosition: LastPosition | null = lastPosition
+    ? lastPosition.blockId === currentBlockId
+      ? lastPosition
+      : currentBlockId
+        ? { blockId: currentBlockId, stepIndex: 0 }
+        : null
+    : null
+
   return (
     <div>
-      {lastPosition && <ContinuePanel lastPosition={lastPosition} onContinue={onContinue} />}
+      {continuePosition && <ContinuePanel lastPosition={continuePosition} onContinue={() => onContinue(continuePosition)} />}
       {MILESTONES.map((milestone, i) => (
         <MilestonePanel
           key={milestone.title}

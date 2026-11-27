@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { askWhy } from '../ai/tutor'
 import type { Block, LearnerState, Step } from '../types'
 import { BlockChip } from './BlockChip'
+import { ChevronIcon } from './ChevronIcon'
 import { Exercises } from './Exercises'
 import { MathText } from './MathText'
 import { VideoEmbed } from './VideoEmbed'
@@ -142,7 +143,7 @@ export function StepViewer({
                     aria-expanded={open}
                     className="flex min-h-[44px] w-full cursor-pointer items-center gap-2 text-left text-[15px] text-muted-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
                   >
-                    <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+                    <ChevronIcon open={open} />
                     <span>
                       <span className="font-medium text-ink">Step {i + 1}:</span> {step.title}
                     </span>

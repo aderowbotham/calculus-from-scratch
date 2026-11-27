@@ -113,9 +113,10 @@ function App() {
     setBookmark(null)
   }
 
-  function handleContinue() {
-    if (!lastPosition) return
-    setView({ type: 'block', blockId: lastPosition.blockId, initialIndex: lastPosition.stepIndex })
+  function handleContinue(position: LastPosition) {
+    const block = blocksById[position.blockId]
+    if (!block || !isUnlocked(block, stateOf)) return
+    setView({ type: 'block', blockId: position.blockId, initialIndex: position.stepIndex })
   }
 
   useEffect(() => {

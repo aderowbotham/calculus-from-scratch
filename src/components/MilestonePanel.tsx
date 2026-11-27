@@ -4,14 +4,7 @@ import { isUnlocked, missingPrerequisites } from '../lib/blockLock'
 import { resolveBlockTitle } from '../lib/text'
 import type { LearnerState } from '../types'
 import { BlockRow } from './BlockRow'
-
-function Chevron({ open }: { open: boolean }) {
-  return (
-    <span aria-hidden="true" className="inline-block w-3 shrink-0 text-center text-ink-2">
-      {open ? '▾' : '▸'}
-    </span>
-  )
-}
+import { ChevronIcon } from './ChevronIcon'
 
 function SubGroupPanel({
   subGroup,
@@ -41,7 +34,9 @@ function SubGroupPanel({
         onClick={onToggle}
         className="flex min-h-[44px] w-full cursor-pointer items-center gap-2 bg-surface-sunken px-5 py-2.5 text-left hover:bg-border-soft focus-visible:relative focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-action"
       >
-        <Chevron open={open} />
+        <span className="text-ink-2">
+          <ChevronIcon open={open} />
+        </span>
         <span className="flex-1 text-[13px] font-semibold tracking-[0.06em] text-ink-2 uppercase">
           {subGroup.title}
         </span>
@@ -123,8 +118,8 @@ export function MilestonePanel({
             {comfortableCount} of {allBlockIds.length} comfortable
           </span>
         </span>
-        <span aria-hidden="true" className="shrink-0 text-ink-2">
-          {isOpen ? '▾' : '▸'}
+        <span className="text-ink-2">
+          <ChevronIcon open={isOpen} />
         </span>
       </button>
       {isOpen && (
