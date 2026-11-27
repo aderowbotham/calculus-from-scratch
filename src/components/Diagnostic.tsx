@@ -121,7 +121,7 @@ export function Diagnostic({
         <div className="mt-4 rounded-lg border border-border bg-white p-5">
           <MathText text={q.prompt} />
           <div className="mt-3">
-            <MathField ref={fieldRef} onChange={setAnswerLatex} />
+            <MathField ref={fieldRef} onChange={setAnswerLatex} onEnter={handleCheck} />
           </div>
           <div className="mt-4 flex gap-2">
             <button

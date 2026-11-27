@@ -120,7 +120,11 @@ function ExerciseCard({
       <MathText text={exercise.prompt} />
 
       <div className="mt-3">
-        <MathField ref={fieldRef} onChange={setAnswerLatex} />
+        <MathField
+          ref={fieldRef}
+          onChange={setAnswerLatex}
+          onEnter={status === 'unanswered' ? handleCheck : undefined}
+        />
       </div>
 
       <div className="mt-2 flex gap-2">
