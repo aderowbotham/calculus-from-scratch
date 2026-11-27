@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const integrationApplications: Block = {
   id: 'integration-applications',
   title: 'Applications: distance from speed, and other accumulations',
-  prerequisites: ['integration-by-parts'],
+  prerequisites: ['evaluating-definite-integrals'],
   steps: [
     {
       id: 'ia-1',

@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const quotientRule: Block = {
   id: 'quotient-rule',
   title: 'The quotient rule',
-  prerequisites: ['product-rule'],
+  prerequisites: ['product-rule', 'chain-rule'],
   steps: [
     {
       id: 'qr-1',

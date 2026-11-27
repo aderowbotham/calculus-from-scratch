@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const fromRectanglesToIntegral: Block = {
   id: 'from-rectangles-to-integral',
   title: 'From rectangles to the integral',
-  prerequisites: ['area-under-curve-rectangles'],
+  prerequisites: ['area-under-curve-rectangles', 'limits-intuitive'],
   steps: [
     {
       id: 'fri-1',

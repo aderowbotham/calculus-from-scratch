@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const fractions: Block = {
   id: 'fractions',
   title: 'Fractions',
-  prerequisites: ['negative-numbers'],
+  prerequisites: [],
   steps: [
     {
       id: 'fr-1',

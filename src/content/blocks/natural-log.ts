@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const naturalLog: Block = {
   id: 'natural-log',
   title: 'Natural logarithm ln x and its derivative',
-  prerequisites: ['derivative-of-e-x'],
+  prerequisites: ['derivative-of-e-x', 'chain-rule'],
   steps: [
     {
       id: 'nl-1',

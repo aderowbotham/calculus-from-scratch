@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const sigmaNotation: Block = {
   id: 'sigma-notation',
   title: 'Sigma notation',
-  prerequisites: ['derivatives-of-sin-cos'],
+  prerequisites: [],
   steps: [
     {
       id: 'sn-1',

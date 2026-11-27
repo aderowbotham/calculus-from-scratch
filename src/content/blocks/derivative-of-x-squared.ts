@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const derivativeOfXSquared: Block = {
   id: 'derivative-of-x-squared',
   title: 'Derivative of x squared from first principles',
-  prerequisites: ['derivative-from-first-principles'],
+  prerequisites: ['derivative-from-first-principles', 'expanding-brackets', 'simplifying-and-cancelling'],
   steps: [
     {
       id: 'dx2-1',

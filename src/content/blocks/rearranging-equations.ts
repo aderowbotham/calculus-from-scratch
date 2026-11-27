@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const rearrangingEquations: Block = {
   id: 'rearranging-equations',
   title: 'Rearranging equations',
-  prerequisites: ['expanding-brackets'],
+  prerequisites: ['variables-and-expressions', 'order-of-operations'],
   steps: [
     {
       id: 're-1',

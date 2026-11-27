@@ -3,31 +3,31 @@ import type { Block } from '../../types'
 export const maxOrMin: Block = {
   id: 'max-or-min',
   title: 'Maximum or minimum?',
-  prerequisites: ['second-derivative'],
+  prerequisites: ['stationary-points', 'second-derivative'],
   steps: [
     {
+      id: 'mom-0',
+      title: 'Revisiting a stationary point',
+      uses: ['stationary-points'],
+      body: 'Earlier, you found that $y = x^2 - 6x$ has a stationary point at $x = 3$. Checking values either side: at $x=2$, $y=-8$; at $x=3$, $y=-9$; at $x=4$, $y=-8$. The curve dips down to $x=3$ then rises again, so this stationary point is a minimum.',
+    },
+    {
       id: 'mom-1',
-      title: 'Using the second derivative to classify',
+      title: 'A quicker way: the second derivative',
       uses: [],
-      body: 'At a stationary point, the second derivative tells you whether it is a maximum or a minimum.',
+      body: 'Checking values either side works, but the second derivative gives a quicker test. For $y = x^2 - 6x$: $\\frac{dy}{dx} = 2x-6$, so $\\frac{d^2y}{dx^2} = 2$.',
     },
     {
       id: 'mom-2',
       title: 'Positive means a minimum',
       uses: [],
-      body: 'If $\\frac{d^2y}{dx^2} > 0$ at the stationary point, the curve bends upwards there, so it is a minimum.',
+      body: 'Since $\\frac{d^2y}{dx^2}=2$ is positive here, confirming what you saw above: the curve bends upwards at the stationary point. In general, if $\\frac{d^2y}{dx^2} > 0$ at a stationary point, it is a minimum.',
     },
     {
       id: 'mom-3',
       title: 'Negative means a maximum',
       uses: [],
-      body: 'If $\\frac{d^2y}{dx^2} < 0$ at the stationary point, the curve bends downwards there, so it is a maximum.',
-    },
-    {
-      id: 'mom-4',
-      title: 'A worked example',
-      uses: ['stationary-points'],
-      body: 'For $y = x^2 - 6x$, the stationary point is at $x = 3$. The second derivative is $\\frac{d^2y}{dx^2} = 2$, which is positive, so this stationary point is a minimum.',
+      body: 'If instead $\\frac{d^2y}{dx^2} < 0$ at a stationary point, the curve bends downwards there, so it is a maximum.',
     },
     {
       id: 'mom-5',

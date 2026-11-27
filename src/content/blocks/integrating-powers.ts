@@ -3,19 +3,25 @@ import type { Block } from '../../types'
 export const integratingPowers: Block = {
   id: 'integrating-powers',
   title: 'Integrating powers',
-  prerequisites: ['indefinite-integrals'],
+  prerequisites: ['indefinite-integrals', 'natural-log'],
   steps: [
+    {
+      id: 'ip-0',
+      title: 'A worked reversal',
+      uses: ['the-power-rule'],
+      body: 'You know $\\frac{d}{dx}(x^5) = 5x^4$. So an antiderivative of $5x^4$ is $x^5$. Dividing out the $5$: an antiderivative of $x^4$ is $\\frac{x^5}{5}$.',
+    },
     {
       id: 'ip-1',
       title: 'The reverse power rule',
       uses: [],
-      body: 'To integrate a power of $x$, raise the power by one and divide by the new power:\n\n$$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\qquad (n \\neq -1)$$',
+      body: 'In general, to integrate a power of $x$, raise the power by one and divide by the new power:\n\n$$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\qquad (n \\neq -1)$$',
     },
     {
       id: 'ip-2',
-      title: 'A worked example',
+      title: 'A second example',
       uses: [],
-      body: '$$\\int x^4\\,dx = \\frac{x^5}{5} + C$$',
+      body: '$$\\int x^7\\,dx = \\frac{x^8}{8} + C$$',
     },
     {
       id: 'ip-3',

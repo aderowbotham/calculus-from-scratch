@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const stationaryPoints: Block = {
   id: 'stationary-points',
   title: 'Stationary points',
-  prerequisites: ['tangent-line-equation'],
+  prerequisites: ['constant-multiples-and-sums', 'rearranging-equations'],
   steps: [
     {
       id: 'sp-1',

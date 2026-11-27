@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const derivativeOfEX: Block = {
   id: 'derivative-of-e-x',
   title: 'The number e and the derivative of eˣ',
-  prerequisites: ['quotient-rule'],
+  prerequisites: ['chain-rule'],
   steps: [
     {
       id: 'dex-1',

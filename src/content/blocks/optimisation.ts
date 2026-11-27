@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const optimisation: Block = {
   id: 'optimisation',
   title: 'Optimisation',
-  prerequisites: ['max-or-min'],
+  prerequisites: ['constant-multiples-and-sums', 'stationary-points', 'max-or-min'],
   steps: [
     {
       id: 'opt-1',

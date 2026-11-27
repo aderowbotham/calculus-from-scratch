@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const secondDerivative: Block = {
   id: 'second-derivative',
   title: 'The second derivative',
-  prerequisites: ['stationary-points'],
+  prerequisites: ['constant-multiples-and-sums'],
   steps: [
     {
       id: 'sd-1',

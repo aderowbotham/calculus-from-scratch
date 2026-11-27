@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const expandingBrackets: Block = {
   id: 'expanding-brackets',
   title: 'Expanding brackets',
-  prerequisites: ['powers-and-indices'],
+  prerequisites: ['variables-and-expressions', 'order-of-operations', 'powers-and-indices'],
   steps: [
     {
       id: 'eb-1',

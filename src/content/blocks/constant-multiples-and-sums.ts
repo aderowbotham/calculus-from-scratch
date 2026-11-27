@@ -9,13 +9,13 @@ export const constantMultiplesAndSums: Block = {
       id: 'cms-1',
       title: 'Constant multiples',
       uses: [],
-      body: 'If a function is multiplied by a constant number, the derivative is multiplied by that same constant:\n\n$$\\frac{d}{dx}\\big(k f(x)\\big) = k f\'(x)$$\n\nFor example, since $\\frac{d}{dx}(x^2) = 2x$:\n\n$$\\frac{d}{dx}(3x^2) = 3 \\times 2x = 6x$$',
+      body: 'Since $\\frac{d}{dx}(x^2) = 2x$, multiplying the whole function by $3$ multiplies the gradient by $3$ too:\n\n$$\\frac{d}{dx}(3x^2) = 3 \\times 2x = 6x$$\n\nThis is true in general: multiplying a function by a constant $k$ multiplies its derivative by the same constant:\n\n$$\\frac{d}{dx}\\big(k f(x)\\big) = k f\'(x)$$',
     },
     {
       id: 'cms-2',
       title: 'The sum rule',
       uses: [],
-      body: 'The derivative of a sum is the sum of the derivatives:\n\n$$\\frac{d}{dx}\\big(f(x) + g(x)\\big) = f\'(x) + g\'(x)$$',
+      body: 'For $y = x^2 + x^3$, differentiate each part separately and add the results: $\\frac{d}{dx}(x^2) = 2x$ and $\\frac{d}{dx}(x^3) = 3x^2$, so $\\frac{dy}{dx} = 2x + 3x^2$. This is the sum rule: the derivative of a sum is the sum of the derivatives:\n\n$$\\frac{d}{dx}\\big(f(x) + g(x)\\big) = f\'(x) + g\'(x)$$',
     },
     {
       id: 'cms-3',

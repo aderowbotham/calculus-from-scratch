@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const gradientRiseOverRun: Block = {
   id: 'gradient-rise-over-run',
   title: 'Straight lines: gradient as rise over run',
-  prerequisites: ['coordinates-and-graphs'],
+  prerequisites: ['coordinates-and-graphs', 'negative-numbers'],
   steps: [
     {
       id: 'gr-1',

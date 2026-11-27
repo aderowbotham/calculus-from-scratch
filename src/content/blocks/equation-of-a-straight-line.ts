@@ -3,19 +3,25 @@ import type { Block } from '../../types'
 export const equationOfAStraightLine: Block = {
   id: 'equation-of-a-straight-line',
   title: 'Equation of a straight line: y = mx + c',
-  prerequisites: ['derivative-notation'],
+  prerequisites: ['gradient-rise-over-run'],
   steps: [
+    {
+      id: 'eql-0',
+      title: 'A worked example',
+      uses: ['gradient-rise-over-run'],
+      body: 'A line with gradient $3$ that crosses the $y$-axis at $y=2$ can be written as $y = 3x + 2$: starting at $2$, then going up $3$ for every step across, matching the gradient.',
+    },
     {
       id: 'eql-1',
       title: 'The form y = mx + c',
       uses: [],
-      body: 'Any straight line can be written as $y = mx + c$. Here $m$ is the gradient of the line, and $c$ is the value of $y$ where the line crosses the $y$-axis.',
+      body: 'Any straight line can be written this way, as $y = mx + c$: $m$ is the gradient of the line, and $c$ is the value of $y$ where the line crosses the $y$-axis. In the example above, $m=3$ and $c=2$.',
     },
     {
       id: 'eql-2',
       title: 'Reading off gradient and intercept',
       uses: [],
-      body: 'For the line $y = 3x + 2$, the gradient is $m = 3$ and the line crosses the $y$-axis at $c = 2$.',
+      body: 'For the line $y = 5x - 3$, the gradient is $m = 5$ and the line crosses the $y$-axis at $c = -3$.',
     },
     {
       id: 'eql-3',

@@ -3,19 +3,19 @@ import type { Block } from '../../types'
 export const antiderivatives: Block = {
   id: 'antiderivatives',
   title: 'Antiderivatives',
-  prerequisites: ['from-rectangles-to-integral'],
+  prerequisites: ['the-power-rule'],
   steps: [
+    {
+      id: 'ad-2',
+      title: 'Going the other way',
+      uses: ['the-power-rule'],
+      body: 'You know $\\frac{d}{dx}(x^2) = 2x$. What if you started from $2x$ and wanted to find a function whose derivative is $2x$? Here, $x^2$ works.',
+    },
     {
       id: 'ad-1',
       title: 'Running differentiation backwards',
       uses: [],
-      body: 'An antiderivative of $f(x)$ is a function $F(x)$ whose derivative is $f(x)$:\n\n$$F\'(x) = f(x)$$',
-    },
-    {
-      id: 'ad-2',
-      title: 'A worked example',
-      uses: ['the-power-rule'],
-      body: 'Since $\\frac{d}{dx}(x^2) = 2x$, an antiderivative of $2x$ is $x^2$.',
+      body: 'A function whose derivative is $f(x)$ is called an antiderivative of $f(x)$:\n\n$$F\'(x) = f(x)$$',
     },
     {
       id: 'ad-3',

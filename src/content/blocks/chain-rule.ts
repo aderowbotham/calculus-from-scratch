@@ -3,19 +3,13 @@ import type { Block } from '../../types'
 export const chainRule: Block = {
   id: 'chain-rule',
   title: 'The chain rule',
-  prerequisites: ['composite-functions'],
+  prerequisites: ['composite-functions', 'constant-multiples-and-sums'],
   steps: [
     {
-      id: 'cr-1',
-      title: 'The chain rule',
-      uses: [],
-      body: 'To differentiate a composite function, multiply the derivative of the outer function by the derivative of the inner function:\n\n$$\\frac{dy}{dx} = \\frac{dy}{du} \\times \\frac{du}{dx}$$',
-    },
-    {
       id: 'cr-2',
-      title: 'Setting up an example',
-      uses: [],
-      body: 'For $y = (x+1)^2$, let $u = x+1$, so $y = u^2$.',
+      title: 'A composite function to differentiate',
+      uses: ['composite-functions'],
+      body: 'How do you differentiate $y = (x+1)^2$? Let $u = x+1$, so $y = u^2$.',
     },
     {
       id: 'cr-3',
@@ -28,6 +22,12 @@ export const chainRule: Block = {
       title: 'Multiplying them together',
       uses: [],
       body: 'Multiply and substitute $u = x+1$ back in:\n\n$$\\frac{dy}{dx} = 2u \\times 1 = 2(x+1)$$',
+    },
+    {
+      id: 'cr-1',
+      title: 'Naming the chain rule',
+      uses: [],
+      body: 'What you just did works for any composite function: multiply the derivative of the outer function by the derivative of the inner function. This is called the chain rule:\n\n$$\\frac{dy}{dx} = \\frac{dy}{du} \\times \\frac{du}{dx}$$',
     },
     {
       id: 'cr-5',

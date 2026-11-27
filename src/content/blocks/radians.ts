@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const radians: Block = {
   id: 'radians',
   title: 'Radians',
-  prerequisites: ['natural-log'],
+  prerequisites: ['fractions'],
   steps: [
     {
       id: 'rad-1',

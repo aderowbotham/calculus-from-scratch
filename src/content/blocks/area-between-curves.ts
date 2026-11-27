@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const areaBetweenCurves: Block = {
   id: 'area-between-curves',
   title: 'Area between two curves',
-  prerequisites: ['area-below-axis'],
+  prerequisites: ['evaluating-definite-integrals'],
   steps: [
     {
       id: 'abc-1',

@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const deltaNotation: Block = {
   id: 'delta-notation',
   title: 'Delta notation for change in',
-  prerequisites: ['gradient-as-rate-of-change'],
+  prerequisites: ['gradient-as-rate-of-change', 'negative-numbers'],
   steps: [
     {
       id: 'dn-1',

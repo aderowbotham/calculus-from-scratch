@@ -6,12 +6,6 @@ export const evaluatingDefiniteIntegrals: Block = {
   prerequisites: ['fundamental-theorem-of-calculus'],
   steps: [
     {
-      id: 'edi-1',
-      title: 'Square bracket notation',
-      uses: [],
-      body: 'Evaluating a definite integral is usually written using square brackets:\n\n$$\\int_{a}^{b} f(x)\\,dx = \\big[F(x)\\big]_{a}^{b} = F(b) - F(a)$$',
-    },
-    {
       id: 'edi-2',
       title: 'Step 1: find the antiderivative',
       uses: [],
@@ -21,13 +15,19 @@ export const evaluatingDefiniteIntegrals: Block = {
       id: 'edi-3',
       title: 'Step 2: substitute the limits',
       uses: [],
-      body: 'Substitute the upper and lower limits:\n\n$$\\left[\\frac{x^3}{3}\\right]_{1}^{3} = \\frac{3^3}{3} - \\frac{1^3}{3}$$',
+      body: 'Substitute the upper and lower limits:\n\n$$F(3) - F(1) = \\frac{3^3}{3} - \\frac{1^3}{3}$$',
     },
     {
       id: 'edi-4',
       title: 'Step 3: simplify',
       uses: [],
       body: '$$\\frac{27}{3} - \\frac{1}{3} = 9 - \\frac{1}{3} = \\frac{26}{3}$$',
+    },
+    {
+      id: 'edi-1',
+      title: 'Naming the notation',
+      uses: [],
+      body: 'What you just did is usually written using square brackets:\n\n$$\\int_{a}^{b} f(x)\\,dx = \\big[F(x)\\big]_{a}^{b} = F(b) - F(a)$$\n\nHere, $\\left[\\frac{x^3}{3}\\right]_1^3 = \\frac{26}{3}$, matching what you just calculated.',
     },
     {
       id: 'edi-5',

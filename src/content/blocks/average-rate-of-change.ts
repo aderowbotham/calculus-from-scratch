@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const averageRateOfChange: Block = {
   id: 'average-rate-of-change',
   title: 'Average rate of change between two points on a curve',
-  prerequisites: ['delta-notation'],
+  prerequisites: ['functions-and-fx-notation', 'gradient-rise-over-run'],
   steps: [
     {
       id: 'ar-1',

@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const fundamentalTheoremOfCalculus: Block = {
   id: 'fundamental-theorem-of-calculus',
   title: 'The Fundamental Theorem of Calculus',
-  prerequisites: ['integrating-powers'],
+  prerequisites: ['integrating-powers', 'from-rectangles-to-integral'],
   steps: [
     {
       id: 'ftc-1',

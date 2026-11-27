@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const negativeNumbers: Block = {
   id: 'negative-numbers',
   title: 'Negative numbers',
-  prerequisites: ['order-of-operations'],
+  prerequisites: [],
   steps: [
     {
       id: 'nn-1',

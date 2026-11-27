@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const integratingESinCos: Block = {
   id: 'integrating-e-sin-cos',
   title: 'Integrating eˣ, sin x and cos x',
-  prerequisites: ['area-between-curves'],
+  prerequisites: ['integrating-powers', 'derivative-of-e-x', 'derivatives-of-sin-cos'],
   steps: [
     {
       id: 'iesc-1',

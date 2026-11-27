@@ -6,16 +6,16 @@ export const limitsIntuitive: Block = {
   prerequisites: ['average-rate-of-change'],
   steps: [
     {
-      id: 'li-1',
-      title: 'Getting closer and closer',
-      uses: [],
-      body: 'A limit describes what value something gets closer and closer to, even if it never quite reaches it exactly.',
-    },
-    {
       id: 'li-2',
       title: 'A simple example',
       uses: [],
       body: 'Consider $\\frac{1}{x}$ as $x$ gets larger and larger: 1, 0.1, 0.01, 0.001, and so on. The value gets closer and closer to 0, without ever quite reaching it.',
+    },
+    {
+      id: 'li-1',
+      title: 'Naming the idea',
+      uses: [],
+      body: 'What you just saw is called a limit: it describes what value something gets closer and closer to, even if it never quite reaches it exactly.',
     },
     {
       id: 'li-3',

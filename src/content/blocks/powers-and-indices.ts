@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const powersAndIndices: Block = {
   id: 'powers-and-indices',
   title: 'Powers and indices',
-  prerequisites: ['fractions'],
+  prerequisites: ['fractions', 'negative-numbers'],
   steps: [
     {
       id: 'pi-1',

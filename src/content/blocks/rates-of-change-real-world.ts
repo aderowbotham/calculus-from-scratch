@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const ratesOfChangeRealWorld: Block = {
   id: 'rates-of-change-real-world',
   title: 'Rates of change in the real world',
-  prerequisites: ['optimisation'],
+  prerequisites: ['second-derivative'],
   steps: [
     {
       id: 'rcr-1',

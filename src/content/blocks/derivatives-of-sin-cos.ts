@@ -3,13 +3,19 @@ import type { Block } from '../../types'
 export const derivativesOfSinCos: Block = {
   id: 'derivatives-of-sin-cos',
   title: 'Derivatives of sin x and cos x',
-  prerequisites: ['radians'],
+  prerequisites: ['radians', 'chain-rule'],
   steps: [
+    {
+      id: 'dsc-0',
+      title: 'Reading the gradient of sin x from its graph',
+      uses: ['stationary-points'],
+      body: 'Look at the graph of $y = \\sin x$: at $x=0$ it is rising with gradient $1$, and at $x=\\frac{\\pi}{2}$ (its peak) it is momentarily flat, gradient $0$. These match $\\cos(0)=1$ and $\\cos\\left(\\frac{\\pi}{2}\\right)=0$ exactly.',
+    },
     {
       id: 'dsc-1',
       title: 'The derivative of sin x',
       uses: [],
-      body: 'With angles measured in radians:\n\n$$\\frac{d}{dx}(\\sin x) = \\cos x$$',
+      body: 'This pattern holds everywhere. With angles measured in radians:\n\n$$\\frac{d}{dx}(\\sin x) = \\cos x$$',
     },
     {
       id: 'dsc-2',

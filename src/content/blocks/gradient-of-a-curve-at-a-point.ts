@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const gradientOfACurveAtAPoint: Block = {
   id: 'gradient-of-a-curve-at-a-point',
   title: 'Gradient of a curve at a point',
-  prerequisites: ['limit-notation'],
+  prerequisites: ['limit-notation', 'average-rate-of-change'],
   steps: [
     {
       id: 'gp-1',

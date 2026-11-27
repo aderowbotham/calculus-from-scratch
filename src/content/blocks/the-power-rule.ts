@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const thePowerRule: Block = {
   id: 'the-power-rule',
   title: 'The power rule',
-  prerequisites: ['equation-of-a-straight-line'],
+  prerequisites: ['derivative-of-x-squared', 'derivative-notation'],
   steps: [
     {
       id: 'tpr-1',

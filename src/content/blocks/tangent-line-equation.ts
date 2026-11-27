@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const tangentLineEquation: Block = {
   id: 'tangent-line-equation',
   title: 'Gradient at a point and the equation of a tangent line',
-  prerequisites: ['negative-and-fractional-powers'],
+  prerequisites: ['the-power-rule', 'equation-of-a-straight-line'],
   steps: [
     {
       id: 'tle-1',

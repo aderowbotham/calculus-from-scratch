@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const compositeFunctions: Block = {
   id: 'composite-functions',
   title: 'Composite functions',
-  prerequisites: ['rates-of-change-real-world'],
+  prerequisites: ['functions-and-fx-notation'],
   steps: [
     {
       id: 'cf-1',

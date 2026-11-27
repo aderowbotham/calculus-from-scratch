@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const orderOfOperations: Block = {
   id: 'order-of-operations',
   title: 'Order of operations',
-  prerequisites: ['variables-and-expressions'],
+  prerequisites: [],
   steps: [
     {
       id: 'oo-1',

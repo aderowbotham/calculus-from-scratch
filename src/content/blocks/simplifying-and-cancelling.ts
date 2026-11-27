@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const simplifyingAndCancelling: Block = {
   id: 'simplifying-and-cancelling',
   title: 'Simplifying and cancelling',
-  prerequisites: ['rearranging-equations'],
+  prerequisites: ['variables-and-expressions', 'fractions'],
   steps: [
     {
       id: 'sc-1',

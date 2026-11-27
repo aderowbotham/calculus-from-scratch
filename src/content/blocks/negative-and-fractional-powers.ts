@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const negativeAndFractionalPowers: Block = {
   id: 'negative-and-fractional-powers',
   title: 'Negative and fractional powers',
-  prerequisites: ['constant-multiples-and-sums'],
+  prerequisites: ['the-power-rule', 'powers-and-indices'],
   steps: [
     {
       id: 'nfp-1',

@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const coordinatesAndGraphs: Block = {
   id: 'coordinates-and-graphs',
   title: 'Coordinates and graphs of functions',
-  prerequisites: ['functions-and-fx-notation'],
+  prerequisites: ['functions-and-fx-notation', 'negative-numbers'],
   steps: [
     {
       id: 'cg-1',

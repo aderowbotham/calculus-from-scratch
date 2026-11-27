@@ -11,6 +11,7 @@ import { blocksById } from './content/blocks'
 import { BLOCK_MAP } from './content/blockMap'
 import { loadDiagnosticDone, saveDiagnosticDone } from './diagnostic/storage'
 import { resolveBlockTitle } from './lib/text'
+import { loadLastPosition, saveLastPosition, type LastPosition } from './progress/lastPosition'
 import { useProgress } from './progress/useProgress'
 import { useApiKey } from './settings/useApiKey'
 import { useAvailableModels } from './settings/useAvailableModels'
@@ -37,6 +38,7 @@ function App() {
   const [view, setView] = useState<View>(() => (loadDiagnosticDone() ? { type: 'home' } : { type: 'diagnostic' }))
   const [bookmark, setBookmark] = useState<Bookmark | null>(null)
   const [liveStepIndex, setLiveStepIndex] = useState(0)
+  const [lastPosition, setLastPosition] = useState<LastPosition | null>(() => loadLastPosition())
 
   const comfortableBlockTitles = useMemo(
     () =>
@@ -106,6 +108,18 @@ function App() {
     setBookmark(null)
   }
 
+  function handleContinue() {
+    if (!lastPosition) return
+    setView({ type: 'block', blockId: lastPosition.blockId, initialIndex: lastPosition.stepIndex })
+  }
+
+  useEffect(() => {
+    if (view.type !== 'block') return
+    const position = { blockId: view.blockId, stepIndex: liveStepIndex }
+    setLastPosition(position)
+    saveLastPosition(position)
+  }, [view, liveStepIndex])
+
   const currentBlock = view.type === 'block' ? blocksById[view.blockId] : undefined
   const currentBlockIndex = currentBlock ? BLOCK_MAP.findIndex((b) => b.id === currentBlock.id) : -1
   const currentBlockState = currentBlock ? stateOf(currentBlock.id) : 'not-started'
@@ -128,6 +142,8 @@ function App() {
             stateOf={stateOf}
             onOpen={openBlock}
             onRetakeDiagnostic={() => setView({ type: 'diagnostic' })}
+            lastPosition={lastPosition}
+            onContinue={handleContinue}
           />
         )}
 

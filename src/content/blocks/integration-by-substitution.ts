@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const integrationBySubstitution: Block = {
   id: 'integration-by-substitution',
   title: 'Integration by substitution',
-  prerequisites: ['integrating-e-sin-cos'],
+  prerequisites: ['chain-rule', 'integrating-powers'],
   steps: [
     {
       id: 'ibs-1',
