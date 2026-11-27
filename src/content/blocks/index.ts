@@ -37,6 +37,20 @@ import { derivativeOfEX } from './derivative-of-e-x'
 import { naturalLog } from './natural-log'
 import { radians } from './radians'
 import { derivativesOfSinCos } from './derivatives-of-sin-cos'
+import { sigmaNotation } from './sigma-notation'
+import { areaUnderCurveRectangles } from './area-under-curve-rectangles'
+import { fromRectanglesToIntegral } from './from-rectangles-to-integral'
+import { antiderivatives } from './antiderivatives'
+import { indefiniteIntegrals } from './indefinite-integrals'
+import { integratingPowers } from './integrating-powers'
+import { fundamentalTheoremOfCalculus } from './fundamental-theorem-of-calculus'
+import { evaluatingDefiniteIntegrals } from './evaluating-definite-integrals'
+import { areaBelowAxis } from './area-below-axis'
+import { areaBetweenCurves } from './area-between-curves'
+import { integratingESinCos } from './integrating-e-sin-cos'
+import { integrationBySubstitution } from './integration-by-substitution'
+import { integrationByParts } from './integration-by-parts'
+import { integrationApplications } from './integration-applications'
 
 export const blocks: Block[] = [
   variablesAndExpressions,
@@ -77,6 +91,20 @@ export const blocks: Block[] = [
   naturalLog,
   radians,
   derivativesOfSinCos,
+  sigmaNotation,
+  areaUnderCurveRectangles,
+  fromRectanglesToIntegral,
+  antiderivatives,
+  indefiniteIntegrals,
+  integratingPowers,
+  fundamentalTheoremOfCalculus,
+  evaluatingDefiniteIntegrals,
+  areaBelowAxis,
+  areaBetweenCurves,
+  integratingESinCos,
+  integrationBySubstitution,
+  integrationByParts,
+  integrationApplications,
 ]
 
 export const blocksById: Record<string, Block> = Object.fromEntries(
