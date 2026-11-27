@@ -3,7 +3,7 @@ import type { Block } from '../../types'
 export const functionsAndFxNotation: Block = {
   id: 'functions-and-fx-notation',
   title: 'Functions and f(x) notation',
-  prerequisites: [],
+  prerequisites: ['simplifying-and-cancelling'],
   steps: [
     {
       id: 'fx-1',

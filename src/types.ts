@@ -1,5 +1,13 @@
 export type LearnerState = 'not-started' | 'learning' | 'comfortable'
 
+export interface StepVideo {
+  /** Full YouTube watch URL, verified to exist and cover this step before being added. */
+  url: string
+  title: string
+  startSeconds?: number
+  endSeconds?: number
+}
+
 export interface Step {
   id: string
   title: string
@@ -7,6 +15,7 @@ export interface Step {
   uses: string[]
   /** Body text. Inline maths is wrapped in $...$, block maths in $$...$$. */
   body: string
+  video?: StepVideo
 }
 
 export interface Exercise {

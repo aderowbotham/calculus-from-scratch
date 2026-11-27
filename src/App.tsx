@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { newestSonnet } from './ai/models'
 import { BlockList } from './components/BlockList'
+import { Diagnostic } from './components/Diagnostic'
 import { Header } from './components/Header'
 import { Layout } from './components/Layout'
 import { Settings } from './components/Settings'
@@ -8,6 +9,7 @@ import { STATE_LABELS } from './components/StateBadge'
 import { StepViewer } from './components/StepViewer'
 import { blocksById } from './content/blocks'
 import { BLOCK_MAP } from './content/blockMap'
+import { loadDiagnosticDone, saveDiagnosticDone } from './diagnostic/storage'
 import { resolveBlockTitle } from './lib/text'
 import { useProgress } from './progress/useProgress'
 import { useApiKey } from './settings/useApiKey'
@@ -15,7 +17,11 @@ import { useAvailableModels } from './settings/useAvailableModels'
 import { useModel } from './settings/useModel'
 import { DEFAULT_MODEL } from './settings/storage'
 
-type View = { type: 'home' } | { type: 'settings' } | { type: 'block'; blockId: string; initialIndex: number }
+type View =
+  | { type: 'home' }
+  | { type: 'settings' }
+  | { type: 'diagnostic' }
+  | { type: 'block'; blockId: string; initialIndex: number }
 
 interface Bookmark {
   blockId: string
@@ -28,7 +34,7 @@ function App() {
   const { model, setModel } = useModel()
   const availableModels = useAvailableModels(apiKey)
   const [modelNotice, setModelNotice] = useState<string | null>(null)
-  const [view, setView] = useState<View>({ type: 'home' })
+  const [view, setView] = useState<View>(() => (loadDiagnosticDone() ? { type: 'home' } : { type: 'diagnostic' }))
   const [bookmark, setBookmark] = useState<Bookmark | null>(null)
   const [liveStepIndex, setLiveStepIndex] = useState(0)
 
@@ -72,6 +78,17 @@ function App() {
     setModelNotice(null)
   }
 
+  function handleDiagnosticFinish(comfortableBlockIds: string[]) {
+    comfortableBlockIds.forEach((id) => setBlockState(id, 'comfortable'))
+    saveDiagnosticDone()
+    setView({ type: 'home' })
+  }
+
+  function handleDiagnosticSkip() {
+    saveDiagnosticDone()
+    setView({ type: 'home' })
+  }
+
   function openBlock(blockId: string) {
     setView({ type: 'block', blockId, initialIndex: 0 })
   }
@@ -106,7 +123,17 @@ function App() {
       )}
 
       <Layout>
-        {view.type === 'home' && <BlockList stateOf={stateOf} onOpen={openBlock} />}
+        {view.type === 'home' && (
+          <BlockList
+            stateOf={stateOf}
+            onOpen={openBlock}
+            onRetakeDiagnostic={() => setView({ type: 'diagnostic' })}
+          />
+        )}
+
+        {view.type === 'diagnostic' && (
+          <Diagnostic onFinish={handleDiagnosticFinish} onSkip={handleDiagnosticSkip} />
+        )}
 
         {view.type === 'settings' && (
           <Settings

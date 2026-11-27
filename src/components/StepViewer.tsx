@@ -4,6 +4,7 @@ import type { Block, LearnerState, Step } from '../types'
 import { BlockChip } from './BlockChip'
 import { Exercises } from './Exercises'
 import { MathText } from './MathText'
+import { VideoEmbed } from './VideoEmbed'
 
 function StepContent({
   step,
@@ -17,6 +18,7 @@ function StepContent({
   return (
     <div>
       <MathText text={step.body} />
+      {step.video && <VideoEmbed video={step.video} />}
       {step.uses.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {step.uses.map((id) => (
