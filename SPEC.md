@@ -41,7 +41,7 @@ A single idea, technique or piece of notation (e.g. "f(x) notation", "gradient a
 - Exercises
 - Learner state: **not started**, **learning**, **comfortable** (shown with distinct icons and text, not colour)
 
-A block is only unlocked when all its prerequisites are "comfortable". The learner can still open a locked block, with a clear note saying which prerequisites are missing.
+A block is only unlocked when all its prerequisites are "comfortable". Locked blocks **cannot be opened**. They show a padlock icon, muted text and "Do first: <block names>", where each named block is a link to it, so it is always clear what to do next.
 
 ### Step
 

@@ -1,16 +1,32 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-page: #faf8f3;
-  --color-ink: #1c1a16;
+  /* Legacy tokens, still used by screens not yet migrated to DESIGN.md */
   --color-ink-soft: #5a564c;
-  --color-border: #e4e0d6;
   --color-primary: #1d4ed8;
   --color-primary-ink: #ffffff;
-  --color-highlight: #c81e1e;
+
+  /* DESIGN.md tokens */
+  --color-page: #f4f3ee;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f7f6f2;
+  --color-border: #e2e1da;
+  --color-border-soft: #ecebe4;
+  --color-ink: #1c1c1a;
+  --color-ink-2: #45453f;
+  --color-muted: #5c5c57;
+  --color-muted-2: #6e6e68;
+  --color-faint: #8a8a84;
+  --color-on-dark: #f4f3ee;
+  --color-on-dark-muted: #c9c8c1;
+  --color-action: #1f4fbf;
+  --color-action-hover: #163a8f;
+  --color-highlight: #c8102e;
 
   --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-step-card: 0 1px 2px rgba(28, 28, 26, 0.04), 0 8px 24px rgba(28, 28, 26, 0.05);
 }
 
 body {

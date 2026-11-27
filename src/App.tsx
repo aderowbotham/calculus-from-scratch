@@ -5,11 +5,12 @@ import { Diagnostic } from './components/Diagnostic'
 import { Header } from './components/Header'
 import { Layout } from './components/Layout'
 import { Settings } from './components/Settings'
-import { STATE_LABELS } from './components/StateBadge'
+import { StateIcon, STATE_TEXT } from './components/StateIcon'
 import { StepViewer } from './components/StepViewer'
 import { blocksById } from './content/blocks'
 import { BLOCK_MAP } from './content/blockMap'
 import { loadDiagnosticDone, saveDiagnosticDone } from './diagnostic/storage'
+import { isUnlocked } from './lib/blockLock'
 import { resolveBlockTitle } from './lib/text'
 import { loadLastPosition, saveLastPosition, type LastPosition } from './progress/lastPosition'
 import { useProgress } from './progress/useProgress'
@@ -92,11 +93,15 @@ function App() {
   }
 
   function openBlock(blockId: string) {
+    const block = blocksById[blockId]
+    if (!block || !isUnlocked(block, stateOf)) return
     setView({ type: 'block', blockId, initialIndex: 0 })
   }
 
   function handleTakeMeBack(targetBlockId: string) {
     if (view.type !== 'block') return
+    const targetBlock = blocksById[targetBlockId]
+    if (!targetBlock || !isUnlocked(targetBlock, stateOf)) return
     setBookmark({ blockId: view.blockId, stepIndex: liveStepIndex })
     setBlockState(targetBlockId, 'learning')
     setView({ type: 'block', blockId: targetBlockId, initialIndex: 0 })
@@ -124,13 +129,20 @@ function App() {
   const currentBlockIndex = currentBlock ? BLOCK_MAP.findIndex((b) => b.id === currentBlock.id) : -1
   const currentBlockState = currentBlock ? stateOf(currentBlock.id) : 'not-started'
 
+  const headerSection = view.type === 'settings' ? 'settings' : view.type === 'diagnostic' ? 'diagnostic' : 'course'
+
   return (
     <div>
-      <Header onHome={() => setView({ type: 'home' })} onSettings={() => setView({ type: 'settings' })} />
+      <Header
+        current={headerSection}
+        onCourse={() => setView({ type: 'home' })}
+        onDiagnostic={() => setView({ type: 'diagnostic' })}
+        onSettings={() => setView({ type: 'settings' })}
+      />
 
       {bookmark && (
-        <div className="border-b border-border px-6 py-2 text-center text-sm">
-          <button type="button" onClick={handleReturn} className="text-primary underline">
+        <div className="border-b border-border bg-surface px-6 py-2 text-center text-sm">
+          <button type="button" onClick={handleReturn} className="cursor-pointer text-action hover:underline">
             Return to where you were in {resolveBlockTitle(bookmark.blockId)}
           </button>
         </div>
@@ -138,13 +150,7 @@ function App() {
 
       <Layout>
         {view.type === 'home' && (
-          <BlockList
-            stateOf={stateOf}
-            onOpen={openBlock}
-            onRetakeDiagnostic={() => setView({ type: 'diagnostic' })}
-            lastPosition={lastPosition}
-            onContinue={handleContinue}
-          />
+          <BlockList stateOf={stateOf} onOpen={openBlock} lastPosition={lastPosition} onContinue={handleContinue} />
         )}
 
         {view.type === 'diagnostic' && (
@@ -164,15 +170,15 @@ function App() {
 
         {view.type === 'block' && currentBlock && (
           <div>
-            <p className="flex items-center gap-1.5 text-sm text-ink-soft">
-              <span aria-hidden="true">{STATE_LABELS[currentBlockState].icon}</span>
+            <p className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
+              <StateIcon state={currentBlockState} size={14} />
               {currentBlockIndex >= 0
                 ? `Block ${currentBlockIndex + 1} of ${BLOCK_MAP.length}`
                 : currentBlock.title}
               {' · '}
-              {STATE_LABELS[currentBlockState].text}
+              {STATE_TEXT[currentBlockState]}
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold text-ink">{currentBlock.title}</h2>
+            <h2 className="mt-2 font-serif text-[36px] leading-[1.2] font-semibold text-ink">{currentBlock.title}</h2>
             <div className="mt-6">
               <StepViewer
                 key={view.blockId}

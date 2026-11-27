@@ -1,7 +1,7 @@
 import { blocksById } from '../content/blocks'
 import { resolveBlockTitle } from '../lib/text'
 import type { LearnerState } from '../types'
-import { STATE_LABELS } from './StateBadge'
+import { StateIcon, STATE_TEXT } from './StateIcon'
 
 export function BlockChip({
   blockId,
@@ -15,18 +15,17 @@ export function BlockChip({
   const block = blocksById[blockId]
   const title = resolveBlockTitle(blockId)
   const state = stateOf(blockId)
-  const { icon, text } = STATE_LABELS[state]
 
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-ink-soft">
-      <span aria-hidden="true">{icon}</span>
-      <span className="text-ink">{title}</span>
-      <span>{text}</span>
+    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-[14px] text-muted-2">
+      <StateIcon state={state} size={15} />
+      <span className="font-medium text-ink">{title}</span>
+      <span>{STATE_TEXT[state]}</span>
       {block && onTakeMeBack && (
         <button
           type="button"
           onClick={() => onTakeMeBack(blockId)}
-          className="text-primary underline"
+          className="cursor-pointer text-action hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
         >
           Take me back
         </button>

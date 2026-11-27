@@ -27,7 +27,7 @@ export function VideoEmbed({ video }: { video: StepVideo }) {
 
   return (
     <div className="mt-4">
-      <div className="aspect-video overflow-hidden rounded-lg border border-border">
+      <div className="aspect-video overflow-hidden rounded-[10px] border border-border">
         <iframe
           src={src}
           title={video.title}
@@ -36,7 +36,7 @@ export function VideoEmbed({ video }: { video: StepVideo }) {
           allowFullScreen
         />
       </div>
-      <p className="mt-1 text-sm text-ink-soft">{video.title}</p>
+      <p className="mt-1 text-[13px] text-muted">{video.title}</p>
     </div>
   )
 }
