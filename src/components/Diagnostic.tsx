@@ -1,34 +1,30 @@
 import { useRef, useState } from 'react'
-import { DIAGNOSTIC_QUESTIONS, DIAGNOSTIC_START_INDEX } from '../content/diagnostic'
+import { DIAGNOSTIC_TOPICS } from '../content/diagnostic'
 import { checkAnswer } from '../lib/answerCheck'
 import { resolveBlockTitle } from '../lib/text'
 import type { LearnerState } from '../types'
 import { MathField, type MathFieldHandle } from './MathField'
 import { MathText } from './MathText'
 
-type Direction = 'up' | 'down' | null
-
-interface Pending {
-  nextIndex: number
-  nextDirection: Direction
-  done: boolean
+interface DrawnQuestion {
+  blockId: string
+  prompt: string
+  answer: string
 }
 
 type Phase =
   | { type: 'intro' }
-  | { type: 'question'; index: number; direction: Direction }
-  | { type: 'feedback'; correct: boolean; pending: Pending }
+  | { type: 'question'; index: number }
+  | { type: 'feedback'; index: number; correct: boolean }
   | { type: 'summary' }
 
-function resolveOutcome(index: number, direction: Direction, correct: boolean): Pending {
-  if (correct) {
-    if (direction === 'down') return { nextIndex: index, nextDirection: direction, done: true }
-    const atTop = index === DIAGNOSTIC_QUESTIONS.length - 1
-    return { nextIndex: atTop ? index : index + 1, nextDirection: 'up', done: atTop }
-  }
-  if (direction === 'up') return { nextIndex: index, nextDirection: direction, done: true }
-  const atBottom = index === 0
-  return { nextIndex: atBottom ? index : index - 1, nextDirection: 'down', done: atBottom }
+function drawQuestions(): DrawnQuestion[] {
+  return DIAGNOSTIC_TOPICS.flatMap((topic) => {
+    const skip = Math.floor(Math.random() * topic.questions.length)
+    return topic.questions
+      .filter((_, i) => i !== skip)
+      .map((q) => ({ blockId: topic.blockId, prompt: q.prompt, answer: q.answer }))
+  })
 }
 
 export function Diagnostic({
@@ -39,15 +35,18 @@ export function Diagnostic({
   onSkip: () => void
 }) {
   const [phase, setPhase] = useState<Phase>({ type: 'intro' })
-  const [highestTicked, setHighestTicked] = useState(-1)
+  const [questions] = useState<DrawnQuestion[]>(drawQuestions)
+  const [correctByIndex, setCorrectByIndex] = useState<boolean[]>(() => questions.map(() => false))
   const [answerLatex, setAnswerLatex] = useState('')
   const [editableStates, setEditableStates] = useState<Record<string, LearnerState> | null>(null)
   const fieldRef = useRef<MathFieldHandle>(null)
 
-  function goToSummary(finalHighest: number) {
+  function goToSummary(finalCorrect: boolean[]) {
     const states: Record<string, LearnerState> = {}
-    DIAGNOSTIC_QUESTIONS.forEach((q, i) => {
-      states[q.blockId] = i <= finalHighest ? 'comfortable' : 'not-started'
+    DIAGNOSTIC_TOPICS.forEach((topic) => {
+      const topicResults = finalCorrect.filter((_, i) => questions[i].blockId === topic.blockId)
+      const bothCorrect = topicResults.length > 0 && topicResults.every(Boolean)
+      states[topic.blockId] = bothCorrect ? 'comfortable' : 'not-started'
     })
     setEditableStates(states)
     setPhase({ type: 'summary' })
@@ -55,28 +54,28 @@ export function Diagnostic({
 
   function handleAnswer(correct: boolean) {
     if (phase.type !== 'question') return
-    const pending = resolveOutcome(phase.index, phase.direction, correct)
-    const finalHighest = correct ? Math.max(highestTicked, phase.index) : highestTicked
-    setHighestTicked(finalHighest)
-    setPhase({ type: 'feedback', correct, pending })
+    const next = [...correctByIndex]
+    next[phase.index] = correct
+    setCorrectByIndex(next)
+    setPhase({ type: 'feedback', index: phase.index, correct })
   }
 
   function handleCheck() {
     if (phase.type !== 'question') return
-    const q = DIAGNOSTIC_QUESTIONS[phase.index]
+    const q = questions[phase.index]
     handleAnswer(checkAnswer(answerLatex, q.answer))
   }
 
   function handleContinue() {
     if (phase.type !== 'feedback') return
-    const { pending } = phase
-    if (pending.done) {
-      goToSummary(highestTicked)
+    const nextIndex = phase.index + 1
+    if (nextIndex >= questions.length) {
+      goToSummary(correctByIndex)
       return
     }
     setAnswerLatex('')
     fieldRef.current?.setValue('')
-    setPhase({ type: 'question', index: pending.nextIndex, direction: pending.nextDirection })
+    setPhase({ type: 'question', index: nextIndex })
   }
 
   function toggleBlock(blockId: string) {
@@ -92,14 +91,13 @@ export function Diagnostic({
       <div>
         <h2 className="font-serif text-2xl font-semibold text-ink">Quick check</h2>
         <p className="mt-2 text-ink-soft">
-          A few questions to see what you are already comfortable with, so we can start in the
-          right place. "I don't know" is a completely normal answer. You can edit everything at
-          the end.
+          Two questions per foundation topic, so we can see what you are already comfortable with.
+          "I don't know" is a completely normal answer. You can edit everything at the end.
         </p>
         <div className="mt-4 flex gap-2">
           <button
             type="button"
-            onClick={() => setPhase({ type: 'question', index: DIAGNOSTIC_START_INDEX, direction: null })}
+            onClick={() => setPhase({ type: 'question', index: 0 })}
             className="rounded-md bg-primary px-4 py-2 font-medium text-primary-ink"
           >
             Start
@@ -113,10 +111,13 @@ export function Diagnostic({
   }
 
   if (phase.type === 'question') {
-    const q = DIAGNOSTIC_QUESTIONS[phase.index]
+    const q = questions[phase.index]
     return (
       <div>
         <h2 className="font-serif text-2xl font-semibold text-ink">Quick check</h2>
+        <p className="mt-1 text-sm text-ink-soft">
+          Question {phase.index + 1} of {questions.length}
+        </p>
         <div className="mt-4 rounded-lg border border-border bg-white p-5">
           <MathText text={q.prompt} />
           <div className="mt-3">
@@ -144,6 +145,7 @@ export function Diagnostic({
   }
 
   if (phase.type === 'feedback') {
+    const isLast = phase.index + 1 >= questions.length
     return (
       <div>
         <h2 className="font-serif text-2xl font-semibold text-ink">Quick check</h2>
@@ -154,7 +156,7 @@ export function Diagnostic({
             onClick={handleContinue}
             className="mt-4 rounded-md bg-primary px-4 py-2 font-medium text-primary-ink"
           >
-            {phase.pending.done ? 'See my results' : 'Continue'}
+            {isLast ? 'See my results' : 'Continue'}
           </button>
         </div>
       </div>
@@ -170,19 +172,19 @@ export function Diagnostic({
         this at any time later too.
       </p>
       <ul className="mt-4 flex flex-col gap-2">
-        {DIAGNOSTIC_QUESTIONS.map((q) => {
-          const comfortable = editableStates?.[q.blockId] === 'comfortable'
+        {DIAGNOSTIC_TOPICS.map((topic) => {
+          const comfortable = editableStates?.[topic.blockId] === 'comfortable'
           return (
-            <li key={q.blockId} className="rounded-lg border border-border bg-white px-4 py-3">
+            <li key={topic.blockId} className="rounded-lg border border-border bg-white px-4 py-3">
               <label className="flex items-center gap-3">
                 <input
                   type="checkbox"
                   checked={comfortable}
-                  onChange={() => toggleBlock(q.blockId)}
+                  onChange={() => toggleBlock(topic.blockId)}
                   className="h-4 w-4"
                 />
                 <span aria-hidden="true">{comfortable ? '✓' : '○'}</span>
-                <span className="text-ink">{resolveBlockTitle(q.blockId)}</span>
+                <span className="text-ink">{resolveBlockTitle(topic.blockId)}</span>
                 <span className="text-sm text-ink-soft">{comfortable ? 'Comfortable' : 'Not started'}</span>
               </label>
             </li>
