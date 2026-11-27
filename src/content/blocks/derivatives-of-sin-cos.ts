@@ -1,0 +1,59 @@
+import type { Block } from '../../types'
+
+export const derivativesOfSinCos: Block = {
+  id: 'derivatives-of-sin-cos',
+  title: 'Derivatives of sin x and cos x',
+  prerequisites: ['radians'],
+  steps: [
+    {
+      id: 'dsc-1',
+      title: 'The derivative of sin x',
+      uses: [],
+      body: 'With angles measured in radians:\n\n$$\\frac{d}{dx}(\\sin x) = \\cos x$$',
+    },
+    {
+      id: 'dsc-2',
+      title: 'The derivative of cos x',
+      uses: [],
+      body: '$$\\frac{d}{dx}(\\cos x) = -\\sin x$$',
+    },
+    {
+      id: 'dsc-3',
+      title: 'Combining with the chain rule',
+      uses: ['chain-rule'],
+      body: 'For $\\sin(kx)$, use the chain rule with inner function $u = kx$:\n\n$$\\frac{d}{dx}\\big(\\sin(kx)\\big) = k\\cos(kx)$$',
+    },
+    {
+      id: 'dsc-4',
+      title: 'The same pattern for cosine',
+      uses: [],
+      body: '$$\\frac{d}{dx}\\big(\\cos(kx)\\big) = -k\\sin(kx)$$',
+    },
+    {
+      id: 'dsc-5',
+      title: 'A worked example',
+      uses: [],
+      body: 'For $y = \\sin(2x)$:\n\n$$\\frac{dy}{dx} = 2\\cos(2x)$$',
+    },
+  ],
+  exercises: [
+    {
+      id: 'dsc-ex1',
+      prompt: 'Differentiate $y = \\sin x$.',
+      answer: '\\cos(x)',
+      workedSolution: ['$$\\frac{dy}{dx} = \\cos x$$'],
+    },
+    {
+      id: 'dsc-ex2',
+      prompt: 'Differentiate $y = \\cos x$.',
+      answer: '-\\sin(x)',
+      workedSolution: ['$$\\frac{dy}{dx} = -\\sin x$$'],
+    },
+    {
+      id: 'dsc-ex3',
+      prompt: 'Differentiate $y = \\sin(3x)$.',
+      answer: '3\\cos(3x)',
+      workedSolution: ['Use the chain rule with $u = 3x$:', '$$\\frac{dy}{dx} = 3\\cos(3x)$$'],
+    },
+  ],
+}

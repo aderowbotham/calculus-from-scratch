@@ -70,7 +70,7 @@ From any step, the learner can click a block and choose "Take me back to this". 
 ### Diagnostic
 
 - Runs at first launch (and can be re-run).
-- Starts around GCSE level. A correct answer ticks that block and its prerequisites; a wrong or "don't know" answer drops down to check the prerequisites.
+- Covers the foundation blocks (roughly GCSE level) with at least one question per block. A block is only ticked if the learner answers its own question correctly; never infer a tick from a later block. "Don't know" or wrong leaves that block unticked.
 - Always includes an "I don't know" option, which is treated as normal, not a failure.
 - Ends with a summary of what was ticked, all editable.
 
@@ -84,6 +84,7 @@ From any step, the learner can click a block and choose "Take me back to this". 
   - Never skip "obvious" steps.
   - No em dashes.
 - If no API key is set, the buttons explain how to add one in Settings.
+- Default model: Sonnet (currently `claude-sonnet-5-5`), changeable in Settings.
 
 ## Milestone 1 block map (draft)
 
@@ -110,6 +111,46 @@ Ordered roughly; prerequisites to be finalised during build.
 19. **Milestone:** derivative of x² from first principles, giving 2x
 20. Derivative notation: f′(x) and dy/dx
 
+## Milestone 2 block map – Differentiation (draft)
+
+Same standards as Milestone 1. Prerequisites to be finalised during build.
+
+21. Equation of a straight line: y = mx + c
+22. The power rule: spotting the pattern from first principles (x², x³, xⁿ)
+23. Constant multiples and sums: differentiating term by term
+24. Negative and fractional powers: rewriting 1/x and √x as powers, then differentiating
+25. Gradient at a point and the equation of a tangent line
+26. Stationary points: where the gradient is zero
+27. The second derivative: the rate of change of the rate of change
+28. Maximum or minimum? Using the second derivative
+29. Optimisation: a real-world maximum/minimum problem
+30. Rates of change in the real world: distance, speed, acceleration
+31. Composite functions: a function of a function
+32. The chain rule
+33. The product rule
+34. The quotient rule (shown as product rule + chain rule)
+35. The number e and the derivative of eˣ
+36. Natural logarithm ln x and its derivative
+37. Radians
+38. Derivatives of sin x and cos x
+
+## Milestone 3 block map – Integration (draft)
+
+39. Sigma notation (Σ): writing long sums compactly
+40. Area under a curve: approximating with rectangles
+41. From rectangles to the integral: the limit of the sum, ∫ notation and what dx means
+42. Antiderivatives: running differentiation backwards
+43. Indefinite integrals and the + C
+44. Integrating powers (the reverse power rule), and the special case 1/x
+45. **Milestone:** the Fundamental Theorem of Calculus – why area and antiderivatives are the same thing
+46. Evaluating definite integrals: [F(x)] from a to b
+47. Area below the axis: negative areas
+48. Area between two curves
+49. Integrating eˣ, sin x and cos x
+50. Integration by substitution (the chain rule in reverse)
+51. Integration by parts (the product rule in reverse)
+52. Applications: distance from speed, and other accumulations
+
 ## Technical notes
 
 - Maths rendering: **KaTeX (confirmed)** – fast, synchronous (no layout jump), small, MIT licence.
@@ -125,4 +166,4 @@ Proposed, confirm during build:
 - Accounts, public hosting.
 - Syncing progress between devices. Progress and the API key are stored per browser, so each device has its own. Export/Import JSON is the manual workaround; automatic sync would need a small backend later.
 - Photo upload of handwritten working (possible later addition to "Where did I go wrong?").
-- Integration and beyond (next milestones).
+- Beyond Milestone 3 (e.g. infinite series toward the zeta function, differential equations): future milestones.
