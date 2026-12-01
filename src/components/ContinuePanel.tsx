@@ -1,5 +1,6 @@
 import { blocksById } from '../content/blocks'
 import { findLocation } from '../content/milestones'
+import { InlineMath } from './MathText'
 import type { LastPosition } from '../progress/lastPosition'
 
 export function ContinuePanel({
@@ -23,7 +24,9 @@ export function ContinuePanel({
         <p className="text-[13px] font-semibold tracking-[0.06em] text-on-dark-muted uppercase">
           Continue where you left off
         </p>
-        <h2 className="mt-1 font-serif text-[28px] leading-[1.2] font-semibold text-on-dark">{block.title}</h2>
+        <h2 className="mt-1 font-serif text-[28px] leading-[1.2] font-semibold text-on-dark">
+          <InlineMath text={block.title} />
+        </h2>
         <p className="mt-1 text-[15px] text-on-dark-muted">{metaParts.join(' · ')}</p>
       </div>
       <button

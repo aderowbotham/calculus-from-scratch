@@ -2,7 +2,7 @@ import type { Block } from '../../types'
 
 export const functionsAndFxNotation: Block = {
   id: 'functions-and-fx-notation',
-  title: 'Functions and f(x) notation',
+  title: 'Functions and $f(x)$ notation',
   prerequisites: ['variables-and-expressions', 'expanding-brackets'],
   steps: [
     {
@@ -19,7 +19,7 @@ export const functionsAndFxNotation: Block = {
     },
     {
       id: 'fx-3',
-      title: 'Reading f(x)',
+      title: 'Reading $f(x)$',
       uses: [],
       body: '$f(x)$ is read as "f of x". It does not mean $f$ multiplied by $x$. It means "the output of the function $f$, when the input is $x$".',
     },
@@ -43,7 +43,7 @@ export const functionsAndFxNotation: Block = {
     },
     {
       id: 'fx-7',
-      title: 'f(a + h) for x squared',
+      title: '$f(a + h)$ for $x$ squared',
       uses: ['expanding-brackets'],
       body: 'So for $f(x) = x^2$:\n\n$$f(a + h) = (a + h)^2 = a^2 + 2ah + h^2$$\n\nThis uses the bracket-squaring pattern from before.',
     },

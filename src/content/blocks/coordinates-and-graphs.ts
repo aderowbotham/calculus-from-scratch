@@ -37,7 +37,7 @@ export const coordinatesAndGraphs: Block = {
     },
     {
       id: 'cg-6',
-      title: 'An example: plotting f(x) = x + 1',
+      title: 'An example: plotting $f(x) = x + 1$',
       uses: [],
       body: 'For $f(x) = x + 1$: when $x = 0$, $f(x) = 1$; when $x = 1$, $f(x) = 2$; when $x = 2$, $f(x) = 3$. This gives the points $(0,1)$, $(1,2)$, $(2,3)$, which lie on a straight line.',
     },

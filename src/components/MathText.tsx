@@ -31,6 +31,8 @@ function renderInlineSegments(text: string, keyPrefix: string) {
  * ($...$) maths, except key equations ($$...$$), which are rendered on
  * their own centred display line. Do not wrap this in a <p> yourself -
  * it produces its own paragraph and display-equation block elements.
+ * Prose split by a blank line becomes separate <p> elements, so
+ * multi-paragraph text (e.g. a tutor reply) never runs together.
  */
 export function MathText({ text }: { text: string }) {
   const segments = text.split(BLOCK_PATTERN).filter((segment) => segment.trim().length > 0)
@@ -47,7 +49,10 @@ export function MathText({ text }: { text: string }) {
             />
           )
         }
-        return <p key={i}>{renderInlineSegments(segment, String(i))}</p>
+        const paragraphs = segment.split(/\n\s*\n/).filter((p) => p.trim().length > 0)
+        return paragraphs.map((paragraph, j) => (
+          <p key={`${i}-${j}`}>{renderInlineSegments(paragraph.trim(), `${i}-${j}`)}</p>
+        ))
       })}
     </>
   )

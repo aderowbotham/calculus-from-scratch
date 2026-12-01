@@ -7,13 +7,13 @@ export const negativeAndFractionalPowers: Block = {
   steps: [
     {
       id: 'nfp-1',
-      title: 'Rewriting 1/x as a power',
+      title: 'Rewriting $\\frac{1}{x}$ as a power',
       uses: [],
       body: 'Recall from indices that $\\frac{1}{x^n} = x^{-n}$. For example, $\\frac{1}{x} = x^{-1}$ and $\\frac{1}{x^2} = x^{-2}$.',
     },
     {
       id: 'nfp-2',
-      title: 'Differentiating 1/x',
+      title: 'Differentiating $\\frac{1}{x}$',
       uses: ['the-power-rule'],
       body: 'Rewrite $\\frac{1}{x}$ as $x^{-1}$, then apply the power rule:\n\n$$\\frac{d}{dx}(x^{-1}) = -1 \\cdot x^{-2} = -\\frac{1}{x^2}$$',
     },
@@ -25,7 +25,7 @@ export const negativeAndFractionalPowers: Block = {
     },
     {
       id: 'nfp-4',
-      title: 'Differentiating √x',
+      title: 'Differentiating $\\sqrt{x}$',
       uses: [],
       body: 'Apply the power rule with $n = \\frac{1}{2}$:\n\n$$\\frac{d}{dx}\\left(x^{1/2}\\right) = \\frac{1}{2}x^{-1/2}$$',
     },

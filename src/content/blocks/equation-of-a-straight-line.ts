@@ -2,7 +2,7 @@ import type { Block } from '../../types'
 
 export const equationOfAStraightLine: Block = {
   id: 'equation-of-a-straight-line',
-  title: 'Equation of a straight line: y = mx + c',
+  title: 'Equation of a straight line: $y = mx + c$',
   prerequisites: ['gradient-rise-over-run'],
   steps: [
     {
@@ -13,7 +13,7 @@ export const equationOfAStraightLine: Block = {
     },
     {
       id: 'eql-1',
-      title: 'The form y = mx + c',
+      title: 'The form $y = mx + c$',
       uses: [],
       body: 'Any straight line can be written this way, as $y = mx + c$: $m$ is the gradient of the line, and $c$ is the value of $y$ where the line crosses the $y$-axis. In the example above, $m=3$ and $c=2$.',
     },

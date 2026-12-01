@@ -55,7 +55,7 @@ export const expandingBrackets: Block = {
     },
     {
       id: 'eb-9',
-      title: 'The (a + h)² pattern',
+      title: 'The $(a + h)^2$ pattern',
       uses: [],
       body: 'The two $ah$ terms combine:\n\n$$(a + h)^2 = a^2 + 2ah + h^2$$\n\nThis pattern is worth remembering – it comes up again later.',
     },

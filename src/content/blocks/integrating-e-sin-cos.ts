@@ -2,30 +2,30 @@ import type { Block } from '../../types'
 
 export const integratingESinCos: Block = {
   id: 'integrating-e-sin-cos',
-  title: 'Integrating eˣ, sin x and cos x',
+  title: 'Integrating $e^x$, $\\sin x$ and $\\cos x$',
   prerequisites: ['integrating-powers', 'derivative-of-e-x', 'derivatives-of-sin-cos'],
   steps: [
     {
       id: 'iesc-1',
-      title: 'Reversing the derivative of eˣ',
+      title: 'Reversing the derivative of $e^x$',
       uses: ['derivative-of-e-x'],
       body: 'Since $\\frac{d}{dx}(e^x)=e^x$, running this backwards gives:\n\n$$\\int e^x\\,dx = e^x + C$$',
     },
     {
       id: 'iesc-2',
-      title: 'Integrating e^(kx)',
+      title: 'Integrating $e^{kx}$',
       uses: [],
       body: 'For $e^{kx}$, reverse the chain rule by dividing by $k$:\n\n$$\\int e^{kx}\\,dx = \\frac{1}{k}e^{kx} + C$$',
     },
     {
       id: 'iesc-3',
-      title: 'Reversing the derivative of sin x',
+      title: 'Reversing the derivative of $\\sin x$',
       uses: ['derivatives-of-sin-cos'],
       body: 'Since $\\frac{d}{dx}(\\cos x) = -\\sin x$, running this backwards gives:\n\n$$\\int \\sin x\\,dx = -\\cos x + C$$',
     },
     {
       id: 'iesc-4',
-      title: 'Reversing the derivative of cos x',
+      title: 'Reversing the derivative of $\\cos x$',
       uses: [],
       body: 'Since $\\frac{d}{dx}(\\sin x)=\\cos x$:\n\n$$\\int \\cos x\\,dx = \\sin x + C$$',
     },

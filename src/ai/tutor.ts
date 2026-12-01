@@ -10,22 +10,43 @@ Rules:
 - Never skip a step that might seem obvious.
 - Do not use em dashes. Use spaced en dashes instead, or rewrite the sentence.
 - Keep sentences short and in plain English.
-- When you write maths, wrap a short inline expression in single dollar signs, like $x + 1$. Put a key equation on its own line wrapped in double dollar signs, like $$x^2 = 4$$. Do not use any other markdown formatting.`
+- Separate distinct paragraphs with a blank line.
+- When you write maths, wrap a short inline expression in single dollar signs, like $x + 1$. Put a key equation on its own line wrapped in double dollar signs, like $$x^2 = 4$$. Do not use any other markdown formatting.
+- The learner may reply with a follow-up question. Keep answering in the same style, staying on the same step until they understand.`
 
-async function askTutor(apiKey: string, model: string, userMessage: string): Promise<string> {
+export interface TutorMessage {
+  role: 'user' | 'assistant'
+  text: string
+}
+
+async function callTutor(apiKey: string, model: string, messages: TutorMessage[]): Promise<string> {
   const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true })
   try {
     const response = await client.messages.create({
       model,
       max_tokens: 1024,
       system: SYSTEM_PROMPT,
-      messages: [{ role: 'user', content: userMessage }],
+      messages: messages.map((m) => ({ role: m.role, content: m.text })),
     })
     const textBlock = response.content.find((block) => block.type === 'text')
     return textBlock && textBlock.type === 'text' ? textBlock.text : ''
   } catch (err) {
     throw new Error(describeApiError(err))
   }
+}
+
+async function askTutor(apiKey: string, model: string, userMessage: string): Promise<string> {
+  return callTutor(apiKey, model, [{ role: 'user', text: userMessage }])
+}
+
+/** Continues an existing tutor conversation with one more learner message. */
+export function continueTutorChat(
+  apiKey: string,
+  model: string,
+  history: TutorMessage[],
+  followUp: string,
+): Promise<string> {
+  return callTutor(apiKey, model, [...history, { role: 'user', text: followUp }])
 }
 
 export interface WhyContext {

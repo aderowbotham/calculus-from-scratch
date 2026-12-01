@@ -13,7 +13,7 @@ export const derivativeOfXSquared: Block = {
     },
     {
       id: 'dx2-2',
-      title: 'Write down f(x+h)',
+      title: 'Write down $f(x+h)$',
       uses: [],
       body: 'Our function is $f(x) = x^2$, so put $(x+h)$ in place of $x$:\n\n$$f(x+h) = (x+h)^2$$',
     },
@@ -25,7 +25,7 @@ export const derivativeOfXSquared: Block = {
     },
     {
       id: 'dx2-4',
-      title: 'Expand the bracket (x+h)²',
+      title: 'Expand the bracket $(x+h)^2$',
       uses: ['expanding-brackets'],
       body: 'Expand $(x+h)^2$:\n\n$$(x+h)^2 = x^2 + 2xh + h^2$$',
     },
@@ -43,7 +43,7 @@ export const derivativeOfXSquared: Block = {
     },
     {
       id: 'dx2-7',
-      title: 'Take the limit as h approaches 0',
+      title: 'Take the limit as $h$ approaches $0$',
       uses: [],
       body: 'As $h$ gets closer and closer to 0, $2x + h$ gets closer and closer to $2x$ (the $h$ term vanishes):\n\n$$f\'(x) = 2x$$\n\nThis is the derivative of $x^2$, found entirely from first principles.',
     },

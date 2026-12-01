@@ -31,7 +31,7 @@ export const integratingPowers: Block = {
     },
     {
       id: 'ip-4',
-      title: 'The special case of 1/x',
+      title: 'The special case of $\\frac{1}{x}$',
       uses: ['natural-log'],
       body: 'The reverse power rule breaks down for $n = -1$, since dividing by $n+1 = 0$ is not allowed. Instead:\n\n$$\\int \\frac{1}{x}\\,dx = \\ln|x| + C$$',
     },

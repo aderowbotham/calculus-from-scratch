@@ -13,7 +13,7 @@ export const quotientRule: Block = {
     },
     {
       id: 'qr-2',
-      title: 'Differentiating v⁻¹ with the chain rule',
+      title: 'Differentiating $v^{-1}$ with the chain rule',
       uses: ['chain-rule'],
       body: 'Using the chain rule, since the inner function is $v$ and the outer function raises it to the power $-1$:\n\n$$\\frac{d}{dx}\\big(v^{-1}\\big) = -v^{-2}v\' = -\\frac{v\'}{v^2}$$',
     },

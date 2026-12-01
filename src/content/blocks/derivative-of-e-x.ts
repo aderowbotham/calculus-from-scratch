@@ -2,7 +2,7 @@ import type { Block } from '../../types'
 
 export const derivativeOfEX: Block = {
   id: 'derivative-of-e-x',
-  title: 'The number e and the derivative of eˣ',
+  title: 'The number $e$ and the derivative of $e^x$',
   prerequisites: ['chain-rule'],
   steps: [
     {
@@ -19,7 +19,7 @@ export const derivativeOfEX: Block = {
     },
     {
       id: 'dex-3',
-      title: 'The derivative of eˣ',
+      title: 'The derivative of $e^x$',
       uses: [],
       body: 'Because of how $e$ is defined, $e^x$ is its own derivative:\n\n$$\\frac{d}{dx}(e^x) = e^x$$',
     },

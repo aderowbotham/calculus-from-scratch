@@ -2,7 +2,7 @@ import type { Block } from '../../types'
 
 export const naturalLog: Block = {
   id: 'natural-log',
-  title: 'Natural logarithm ln x and its derivative',
+  title: 'Natural logarithm $\\ln x$ and its derivative',
   prerequisites: ['derivative-of-e-x', 'chain-rule'],
   steps: [
     {
@@ -13,7 +13,7 @@ export const naturalLog: Block = {
     },
     {
       id: 'nl-2',
-      title: 'The derivative of ln x',
+      title: 'The derivative of $\\ln x$',
       uses: [],
       body: 'The derivative of $\\ln x$ is:\n\n$$\\frac{d}{dx}(\\ln x) = \\frac{1}{x}$$',
     },

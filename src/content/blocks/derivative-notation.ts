@@ -2,7 +2,7 @@ import type { Block } from '../../types'
 
 export const derivativeNotation: Block = {
   id: 'derivative-notation',
-  title: "Derivative notation: f'(x) and dy/dx",
+  title: "Derivative notation: $f'(x)$ and $\\frac{dy}{dx}$",
   prerequisites: ['derivative-of-x-squared'],
   steps: [
     {
@@ -13,13 +13,13 @@ export const derivativeNotation: Block = {
     },
     {
       id: 'dno-2',
-      title: "f'(x) notation",
+      title: "$f'(x)$ notation",
       uses: [],
       body: 'If $f(x)$ is the function, $f\'(x)$ (read "f prime of x") is its derivative – the gradient of the curve at $x$.',
     },
     {
       id: 'dno-3',
-      title: 'dy/dx notation',
+      title: '$\\frac{dy}{dx}$ notation',
       uses: [],
       body: 'If $y = f(x)$, the derivative can also be written $\\frac{dy}{dx}$ (read "dee y by dee x"), meaning the rate of change of $y$ with respect to $x$. It is not a fraction being divided, even though it looks like one – it is a single piece of notation for the derivative.',
     },
@@ -42,7 +42,7 @@ export const derivativeNotation: Block = {
     },
     {
       id: 'dno-6',
-      title: 'Applying it to x²',
+      title: 'Applying it to $x^2$',
       uses: ['derivative-of-x-squared'],
       body: 'For $y = x^2$, you already found that the derivative is $2x$. In the two notations:\n\n$$f\'(x) = 2x \\qquad \\text{or equivalently} \\qquad \\frac{dy}{dx} = 2x$$',
     },

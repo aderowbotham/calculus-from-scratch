@@ -3,7 +3,8 @@ import { askWhereWrong } from '../ai/tutor'
 import { checkAnswer } from '../lib/answerCheck'
 import type { Exercise } from '../types'
 import { MathField, type MathFieldHandle } from './MathField'
-import { MathText } from './MathText'
+import { InlineMath, MathText } from './MathText'
+import { ProgressStrip } from './ProgressStrip'
 
 const HELPER_BUTTONS = [
   { label: 'x²', latex: 'x^2' },
@@ -21,11 +22,11 @@ type WhyState =
 function AiNote({ state }: { state: WhyState }) {
   if (state.status === 'idle') return null
   if (state.status === 'loading') {
-    return <p className="mt-2 text-sm text-ink-soft">Asking the tutor...</p>
+    return <p className="mt-2 text-[14px] text-muted-2">Asking the tutor...</p>
   }
   if (state.status === 'error') {
     return (
-      <p className="mt-2 text-sm text-ink-soft">
+      <p className="mt-2 text-[14px] text-muted-2">
         {state.error === 'no-key'
           ? 'The AI tutor is not connected yet. Add an API key in Settings to use this.'
           : state.error}
@@ -33,7 +34,7 @@ function AiNote({ state }: { state: WhyState }) {
     )
   }
   return (
-    <div className="mt-2 border-t border-border pt-2">
+    <div className="mt-2 border-t border-border-soft pt-2">
       <MathText text={state.text} />
     </div>
   )
@@ -42,7 +43,7 @@ function AiNote({ state }: { state: WhyState }) {
 function WorkedSolution({ steps }: { steps: string[] }) {
   const [index, setIndex] = useState(0)
   return (
-    <div className="mt-3 border-t border-border pt-3">
+    <div className="mt-3 border-t border-border-soft pt-3">
       {steps.slice(0, index + 1).map((text, i) => (
         <div key={i} className="mt-2">
           <MathText text={text} />
@@ -52,7 +53,7 @@ function WorkedSolution({ steps }: { steps: string[] }) {
         <button
           type="button"
           onClick={() => setIndex((i) => i + 1)}
-          className="mt-2 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-ink"
+          className="mt-2 h-10 cursor-pointer rounded-[10px] bg-action px-4 text-[14px] font-medium text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
         >
           Next step
         </button>
@@ -66,16 +67,27 @@ function ExerciseCard({
   apiKey,
   model,
   comfortableBlockTitles,
+  isLast,
+  onNext,
+  onMarkComfortable,
+  nextBlockTitle,
+  onOpenNext,
 }: {
   exercise: Exercise
   apiKey: string
   model: string
   comfortableBlockTitles: string[]
+  isLast: boolean
+  onNext: () => void
+  onMarkComfortable: () => void
+  nextBlockTitle: string | null
+  onOpenNext: () => void
 }) {
   const [answerLatex, setAnswerLatex] = useState('')
   const [status, setStatus] = useState<'unanswered' | 'correct' | 'incorrect'>('unanswered')
   const [showWorkedSolution, setShowWorkedSolution] = useState(false)
   const [whereWrong, setWhereWrong] = useState<WhyState>({ status: 'idle' })
+  const [markedComfortable, setMarkedComfortable] = useState(false)
   const fieldRef = useRef<MathFieldHandle>(null)
 
   function handleCheck() {
@@ -115,9 +127,18 @@ function ExerciseCard({
       )
   }
 
+  function handleMarkComfortableClick() {
+    onMarkComfortable()
+    setMarkedComfortable(true)
+  }
+
+  const answered = status !== 'unanswered'
+
   return (
-    <li className="rounded-lg border border-border p-4">
-      <MathText text={exercise.prompt} />
+    <div className="rounded-[14px] bg-surface p-8 shadow-step-card">
+      <div className="text-[18px] leading-[1.6] text-ink">
+        <MathText text={exercise.prompt} />
+      </div>
 
       <div className="mt-3">
         <MathField
@@ -133,7 +154,7 @@ function ExerciseCard({
             key={btn.label}
             type="button"
             onClick={() => fieldRef.current?.insert(btn.latex)}
-            className="rounded-md border border-border px-2 py-1 text-sm text-ink"
+            className="h-9 cursor-pointer rounded-md border border-border px-2.5 text-[14px] text-ink hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
           >
             {btn.label}
           </button>
@@ -144,36 +165,36 @@ function ExerciseCard({
         <button
           type="button"
           onClick={handleCheck}
-          className="mt-3 rounded-md bg-primary px-4 py-2 font-medium text-primary-ink"
+          className="mt-4 h-12 cursor-pointer rounded-[10px] bg-action px-5 font-medium text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
         >
           Check
         </button>
       )}
 
-      {status === 'correct' && <p className="mt-3 text-sm text-ink">Correct.</p>}
+      {status === 'correct' && <p className="mt-4 text-[16px] text-ink">Correct.</p>}
 
       {status === 'incorrect' && (
-        <div className="mt-3">
-          <p className="text-sm text-ink">That is not right yet.</p>
+        <div className="mt-4">
+          <p className="text-[16px] text-ink">That is not right yet.</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={handleTryAgain}
-              className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-ink"
+              className="h-10 cursor-pointer rounded-[10px] bg-action px-4 text-[14px] font-medium text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
             >
               Try again
             </button>
             <button
               type="button"
               onClick={handleWhereWrong}
-              className="rounded-md border border-ink px-3 py-1.5 text-sm font-medium text-ink"
+              className="h-10 cursor-pointer rounded-[10px] border-[1.5px] border-ink px-4 text-[14px] font-medium text-ink hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
             >
               Show me where I went wrong
             </button>
             <button
               type="button"
               onClick={() => setShowWorkedSolution(true)}
-              className="rounded-md border border-ink px-3 py-1.5 text-sm font-medium text-ink"
+              className="h-10 cursor-pointer rounded-[10px] border-[1.5px] border-ink px-4 text-[14px] font-medium text-ink hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
             >
               Show worked solution
             </button>
@@ -184,7 +205,48 @@ function ExerciseCard({
           {showWorkedSolution && <WorkedSolution steps={exercise.workedSolution} />}
         </div>
       )}
-    </li>
+
+      {answered && !markedComfortable && (
+        <div className="mt-6 flex justify-end border-t border-border-soft pt-6">
+          {isLast ? (
+            <button
+              type="button"
+              onClick={handleMarkComfortableClick}
+              className="h-12 cursor-pointer rounded-[10px] bg-action px-5 font-medium text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+            >
+              I'm comfortable with this block
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onNext}
+              className="flex h-12 cursor-pointer items-center gap-2 rounded-[10px] bg-action px-5 font-medium text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+            >
+              Next exercise
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          )}
+        </div>
+      )}
+
+      {markedComfortable && (
+        <div className="mt-6 border-t border-border-soft pt-6">
+          <p className="text-[16px] font-medium text-ink">Marked comfortable. Nice work.</p>
+          {nextBlockTitle ? (
+            <button
+              type="button"
+              onClick={onOpenNext}
+              className="mt-3 flex h-12 cursor-pointer items-center gap-2 rounded-[10px] bg-action px-5 font-medium text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+            >
+              Continue to <InlineMath text={nextBlockTitle} />
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          ) : (
+            <p className="mt-2 text-[14px] text-muted-2">That is every unlocked block for now.</p>
+          )}
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -193,27 +255,48 @@ export function Exercises({
   apiKey,
   model,
   comfortableBlockTitles,
+  onMarkComfortable,
+  nextBlockTitle,
+  onOpenNext,
 }: {
   exercises: Exercise[]
   apiKey: string
   model: string
   comfortableBlockTitles: string[]
+  onMarkComfortable: () => void
+  nextBlockTitle: string | null
+  onOpenNext: () => void
 }) {
+  const [index, setIndex] = useState(0)
+
   if (exercises.length === 0) return null
+
+  const exercise = exercises[index]
+  const isLast = index === exercises.length - 1
+
   return (
     <div className="mt-8">
-      <h3 className="font-serif text-xl font-semibold text-ink">Exercises</h3>
-      <ul className="mt-4 flex flex-col gap-3">
-        {exercises.map((exercise) => (
-          <ExerciseCard
-            key={exercise.id}
-            exercise={exercise}
-            apiKey={apiKey}
-            model={model}
-            comfortableBlockTitles={comfortableBlockTitles}
-          />
-        ))}
-      </ul>
+      <h3 className="font-serif text-[22px] font-semibold text-ink">Exercises</h3>
+      <div className="mt-3 flex items-center gap-3">
+        <ProgressStrip total={exercises.length} currentIndex={index} />
+        <span className="shrink-0 text-[13px] text-muted-2">
+          Exercise {index + 1} of {exercises.length}
+        </span>
+      </div>
+      <div className="mt-4">
+        <ExerciseCard
+          key={exercise.id}
+          exercise={exercise}
+          apiKey={apiKey}
+          model={model}
+          comfortableBlockTitles={comfortableBlockTitles}
+          isLast={isLast}
+          onNext={() => setIndex((i) => i + 1)}
+          onMarkComfortable={onMarkComfortable}
+          nextBlockTitle={nextBlockTitle}
+          onOpenNext={onOpenNext}
+        />
+      </div>
     </div>
   )
 }

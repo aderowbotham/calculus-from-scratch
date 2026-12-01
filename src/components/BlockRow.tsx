@@ -1,4 +1,5 @@
 import type { LearnerState } from '../types'
+import { InlineMath } from './MathText'
 import { StateIcon } from './StateIcon'
 
 const ACTION_LABEL: Record<LearnerState, string> = {
@@ -40,7 +41,9 @@ export function BlockRow({
       <div className="flex min-h-[52px] items-center gap-3 border-t border-border-soft px-5 py-2.5">
         {left}
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[16px] font-medium text-muted-2">{title}</p>
+          <p className="truncate text-[16px] font-medium text-muted-2">
+            <InlineMath text={title} />
+          </p>
           <p className="truncate text-[13px] text-muted-2">
             Do first:{' '}
             {missing.map((m, i) => (
@@ -51,7 +54,7 @@ export function BlockRow({
                   onClick={() => onOpenPrereq(m.id)}
                   className="cursor-pointer text-action hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
                 >
-                  {m.title}
+                  <InlineMath text={m.title} />
                 </button>
               </span>
             ))}
@@ -70,7 +73,9 @@ export function BlockRow({
     >
       {left}
       <div className="min-w-0 flex-1">
-        <p className={`truncate text-[16px] text-ink ${isCurrent ? 'font-semibold' : 'font-medium'}`}>{title}</p>
+        <p className={`truncate text-[16px] text-ink ${isCurrent ? 'font-semibold' : 'font-medium'}`}>
+          <InlineMath text={title} />
+        </p>
       </div>
       <span className="shrink-0 text-[14px] font-semibold text-action">{ACTION_LABEL[state]}</span>
     </button>

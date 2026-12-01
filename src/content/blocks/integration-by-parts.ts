@@ -19,13 +19,13 @@ export const integrationByParts: Block = {
     },
     {
       id: 'ibp-3',
-      title: 'Choosing u and dv',
+      title: 'Choosing $u$ and $dv$',
       uses: [],
       body: 'For $\\int x e^x\\,dx$, let $u = x$ (which gets simpler when differentiated) and $dv = e^x\\,dx$ (which is easy to integrate).',
     },
     {
       id: 'ibp-4',
-      title: 'Finding du and v',
+      title: 'Finding $du$ and $v$',
       uses: [],
       body: '$$du = dx \\qquad v = e^x$$',
     },

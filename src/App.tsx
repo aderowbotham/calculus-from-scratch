@@ -4,6 +4,7 @@ import { BlockList } from './components/BlockList'
 import { Diagnostic } from './components/Diagnostic'
 import { Header } from './components/Header'
 import { Layout } from './components/Layout'
+import { InlineMath } from './components/MathText'
 import { Settings } from './components/Settings'
 import { StateIcon, STATE_TEXT } from './components/StateIcon'
 import { StepViewer } from './components/StepViewer'
@@ -11,6 +12,7 @@ import { blocksById } from './content/blocks'
 import { BLOCK_MAP } from './content/blockMap'
 import { loadDiagnosticDone, saveDiagnosticDone } from './diagnostic/storage'
 import { isUnlocked } from './lib/blockLock'
+import { resolveCurrentBlockId } from './lib/currentBlock'
 import { resolveBlockTitle } from './lib/text'
 import { loadLastPosition, saveLastPosition, type LastPosition } from './progress/lastPosition'
 import { useProgress } from './progress/useProgress'
@@ -92,9 +94,14 @@ function App() {
     setView({ type: 'home' })
   }
 
+  function startIfNotStarted(blockId: string) {
+    if (stateOf(blockId) === 'not-started') setBlockState(blockId, 'learning')
+  }
+
   function openBlock(blockId: string) {
     const block = blocksById[blockId]
     if (!block || !isUnlocked(block, stateOf)) return
+    startIfNotStarted(blockId)
     setView({ type: 'block', blockId, initialIndex: 0 })
   }
 
@@ -116,7 +123,17 @@ function App() {
   function handleContinue(position: LastPosition) {
     const block = blocksById[position.blockId]
     if (!block || !isUnlocked(block, stateOf)) return
+    startIfNotStarted(position.blockId)
     setView({ type: 'block', blockId: position.blockId, initialIndex: position.stepIndex })
+  }
+
+  function handleMarkComfortable(blockId: string) {
+    setBlockState(blockId, 'comfortable')
+  }
+
+  function resolveNextBlockId(blockId: string): string | null {
+    const hypotheticalStateOf = (id: string) => (id === blockId ? 'comfortable' : stateOf(id))
+    return resolveCurrentBlockId(null, hypotheticalStateOf)
   }
 
   useEffect(() => {
@@ -129,6 +146,8 @@ function App() {
   const currentBlock = view.type === 'block' ? blocksById[view.blockId] : undefined
   const currentBlockIndex = currentBlock ? BLOCK_MAP.findIndex((b) => b.id === currentBlock.id) : -1
   const currentBlockState = currentBlock ? stateOf(currentBlock.id) : 'not-started'
+  const nextBlockId = currentBlock ? resolveNextBlockId(currentBlock.id) : null
+  const nextBlockTitle = nextBlockId ? resolveBlockTitle(nextBlockId) : null
 
   const headerSection = view.type === 'settings' ? 'settings' : view.type === 'diagnostic' ? 'diagnostic' : 'course'
 
@@ -144,7 +163,7 @@ function App() {
       {bookmark && (
         <div className="border-b border-border bg-surface px-6 py-2 text-center text-sm">
           <button type="button" onClick={handleReturn} className="cursor-pointer text-action hover:underline">
-            Return to where you were in {resolveBlockTitle(bookmark.blockId)}
+            Return to where you were in <InlineMath text={resolveBlockTitle(bookmark.blockId)} />
           </button>
         </div>
       )}
@@ -173,13 +192,17 @@ function App() {
           <div>
             <p className="flex items-center gap-1.5 text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
               <StateIcon state={currentBlockState} size={14} />
-              {currentBlockIndex >= 0
-                ? `Block ${currentBlockIndex + 1} of ${BLOCK_MAP.length}`
-                : currentBlock.title}
+              {currentBlockIndex >= 0 ? (
+                `Block ${currentBlockIndex + 1} of ${BLOCK_MAP.length}`
+              ) : (
+                <InlineMath text={currentBlock.title} />
+              )}
               {' · '}
               {STATE_TEXT[currentBlockState]}
             </p>
-            <h2 className="mt-2 font-serif text-[36px] leading-[1.2] font-semibold text-ink">{currentBlock.title}</h2>
+            <h2 className="mt-2 font-serif text-[36px] leading-[1.2] font-semibold text-ink">
+              <InlineMath text={currentBlock.title} />
+            </h2>
             <div className="mt-6">
               <StepViewer
                 key={view.blockId}
@@ -191,6 +214,9 @@ function App() {
                 apiKey={apiKey}
                 model={effectiveModel}
                 comfortableBlockTitles={comfortableBlockTitles}
+                onMarkComfortable={() => handleMarkComfortable(currentBlock.id)}
+                nextBlockTitle={nextBlockTitle}
+                onOpenNext={() => nextBlockId && openBlock(nextBlockId)}
               />
             </div>
           </div>

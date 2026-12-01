@@ -1,6 +1,7 @@
 import { blocksById } from '../content/blocks'
 import { resolveBlockTitle } from '../lib/text'
 import type { LearnerState } from '../types'
+import { InlineMath } from './MathText'
 import { StateIcon, STATE_TEXT } from './StateIcon'
 
 export function BlockChip({
@@ -19,7 +20,9 @@ export function BlockChip({
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-[14px] text-muted-2">
       <StateIcon state={state} size={15} />
-      <span className="font-medium text-ink">{title}</span>
+      <span className="font-medium text-ink">
+        <InlineMath text={title} />
+      </span>
       <span>{STATE_TEXT[state]}</span>
       {block && onTakeMeBack && (
         <button

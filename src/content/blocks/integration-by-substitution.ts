@@ -13,13 +13,13 @@ export const integrationBySubstitution: Block = {
     },
     {
       id: 'ibs-2',
-      title: 'Choosing u',
+      title: 'Choosing $u$',
       uses: [],
       body: 'For $\\int 2x(x^2+1)^3\\,dx$, notice $2x$ is the derivative of $x^2+1$. Let $u = x^2+1$, so $\\frac{du}{dx}=2x$.',
     },
     {
       id: 'ibs-3',
-      title: 'Rewriting in terms of u',
+      title: 'Rewriting in terms of $u$',
       uses: [],
       body: 'Treating $du = 2x\\,dx$, the integral becomes entirely in terms of $u$:\n\n$$\\int u^3\\,du$$',
     },

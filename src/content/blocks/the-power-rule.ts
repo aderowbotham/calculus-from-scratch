@@ -7,13 +7,13 @@ export const thePowerRule: Block = {
   steps: [
     {
       id: 'tpr-1',
-      title: 'Recall: the derivative of x²',
+      title: 'Recall: the derivative of $x^2$',
       uses: ['derivative-of-x-squared'],
       body: 'From first principles, you found that the derivative of $x^2$ is $2x$:\n\n$$\\frac{d}{dx}(x^2) = 2x$$',
     },
     {
       id: 'tpr-2',
-      title: 'The derivative of x³',
+      title: 'The derivative of $x^3$',
       uses: [],
       body: 'The same first-principles method, applied to $x^3$, gives:\n\n$$\\frac{d}{dx}(x^3) = 3x^2$$',
     },
