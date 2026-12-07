@@ -99,6 +99,9 @@ Always accompanied by the state in words somewhere in the row or chip.
 - On dark panels: `on-dark` background, `ink` text.
 - All: pointer cursor and a 2px `action` focus ring offset by 2px.
 
+### Modal
+Only for the one-time introduction. Native `<dialog>` opened as a modal, centred, max-width 560px (24px clear of each screen edge). White (`surface`) panel, `border`, radius 16px, padding 32px, the lesson step card shadow. Backdrop `ink` at 50% opacity. Serif 28px title, 16px / 1.5 body. Footer separated by a `border-soft` line with a primary button on the right. Dismissed only by its button: Escape and backdrop clicks do nothing.
+
 ### Links
 `action`, underline on hover. Never used for things that aren't navigation or actions.
 

@@ -3,6 +3,7 @@ import { newestSonnet } from './ai/models'
 import { BlockList } from './components/BlockList'
 import { Diagnostic } from './components/Diagnostic'
 import { Header } from './components/Header'
+import { IntroModal } from './components/IntroModal'
 import { Layout } from './components/Layout'
 import { InlineMath } from './components/MathText'
 import { Settings } from './components/Settings'
@@ -11,6 +12,7 @@ import { StepViewer } from './components/StepViewer'
 import { blocksById } from './content/blocks'
 import { BLOCK_MAP } from './content/blockMap'
 import { loadDiagnosticDone, saveDiagnosticDone } from './diagnostic/storage'
+import { loadIntroSeen, saveIntroSeen } from './intro/storage'
 import { isUnlocked } from './lib/blockLock'
 import { resolveCurrentBlockId } from './lib/currentBlock'
 import { resolveBlockTitle } from './lib/text'
@@ -39,6 +41,7 @@ function App() {
   const availableModels = useAvailableModels(apiKey)
   const [modelNotice, setModelNotice] = useState<string | null>(null)
   const [view, setView] = useState<View>(() => (loadDiagnosticDone() ? { type: 'home' } : { type: 'diagnostic' }))
+  const [introSeen, setIntroSeen] = useState(() => loadIntroSeen())
   const [bookmark, setBookmark] = useState<Bookmark | null>(null)
   const [liveStepIndex, setLiveStepIndex] = useState(0)
   const [lastPosition, setLastPosition] = useState<LastPosition | null>(() => loadLastPosition())
@@ -92,6 +95,11 @@ function App() {
   function handleDiagnosticSkip() {
     saveDiagnosticDone()
     setView({ type: 'home' })
+  }
+
+  function handleIntroDismiss() {
+    saveIntroSeen()
+    setIntroSeen(true)
   }
 
   function startIfNotStarted(blockId: string) {
@@ -153,6 +161,8 @@ function App() {
 
   return (
     <div>
+      {!introSeen && <IntroModal onDismiss={handleIntroDismiss} />}
+
       <Header
         current={headerSection}
         onCourse={() => setView({ type: 'home' })}
